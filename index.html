@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Review Porto 2 · SD 3</title>
+<meta name="description" content="Latihan interaktif per mata pelajaran untuk review Porto 2 kelas 3 SD, lengkap dengan alasan di setiap pilihan jawaban.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Kebun Belajar: every subject is a garden bed, every level grows from seed (mudah) to tree (tantangan). */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6ec,#0f1a14);--card:light-dark(#ffffff,#18261e);--ink:light-dark(#1b2a21,#ecf3ee);--soft:light-dark(#5d6d63,#a7b9ad);
+--line:light-dark(#dfe7d6,#2a3d31);--leaf:light-dark(#2f7d4f,#5fcf8c);--leaf2:light-dark(#e3f2e6,#1d3a29);--sun:#f5a623;
+--ok:light-dark(#1e8e4e,#4cd38a);--bad:light-dark(#c62828,#ff7a7a);--okbg:light-dark(#e6f6ec,#173626);--badbg:light-dark(#fdeaea,#3a1d1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:var(--leaf)}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(3.5vw,14px)}
+header.top{background:linear-gradient(160deg,#2f7d4f,#1f5d3a);color:#fff;padding:22px 0 26px}
+header.top h1{font-size:clamp(30px,5vw,46px)}
+header.top p{margin:.35em 0 0;color:#d9f0e1;max-width:60ch}
+.toolbar{display:flex;gap:8px;justify-content:flex-end;margin-bottom:6px}
+.tbtn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);border-radius:30px;padding:6px 12px;color:#fff;min-height:40px}
+main{padding:20px 0 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.subj{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:96px;transition:transform .15s}
+.subj:hover{transform:translateY(-2px)}
+.ic{font-size:34px;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;flex:none}
+.subj b{font-family:"Baloo 2";font-size:22px;display:block;line-height:1.1}
+.muted{color:var(--soft);font-size:15px}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--sun)}
+.back{background:none;border:0;padding:8px 0;min-height:44px;font-weight:800;color:var(--leaf)}
+.lv{display:flex;gap:14px;align-items:center;width:100%;text-align:left;min-height:80px}
+.lv .seed{font-size:30px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--leaf2)}
+.lv b{font-family:"Baloo 2";font-size:20px;display:block}
+.stars{color:var(--sun);letter-spacing:2px;font-size:20px;white-space:nowrap;margin-left:auto}
+.stack{display:grid;gap:12px}
+.pill{display:inline-block;border-radius:30px;padding:2px 10px;font-size:13px;font-weight:800;background:var(--leaf2);color:var(--leaf)}
+.quiz{max-width:760px;margin:0 auto}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.prog{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin:10px 0 16px}.prog i{display:block;height:100%;transition:width .3s}
+.qt{font-size:21px;font-weight:800;margin:4px 0 12px}
+.qt .say{border:0;background:var(--leaf2);border-radius:50%;width:38px;height:38px;vertical-align:middle;margin-left:6px;font-size:18px}
+.passage{background:var(--leaf2);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:16px}
+.fig{display:flex;justify-content:center;margin:6px 0 14px;overflow-x:auto}
+.fig svg{max-width:100%;height:auto}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;text-align:left;min-height:54px;display:flex;gap:10px;align-items:flex-start}
+.opt .k{font-weight:800;width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;flex:none;font-size:14px}
+.opt:not([disabled]):hover{border-color:var(--leaf)}
+.opt[disabled]{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--badbg)}.opt.no .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.85}
+.why{display:block;font-size:15px;margin-top:4px;color:var(--ink)}
+.why b{color:var(--ok)}.why.x b{color:var(--bad)}
+.verdict{border-radius:14px;padding:12px 14px;margin:14px 0 0;font-weight:700}
+.verdict.ok{background:var(--okbg);border:2px solid var(--ok)}.verdict.no{background:var(--badbg);border:2px solid var(--bad)}
+.tip{background:light-dark(#fff6df,#3a3016);border:1.5px dashed var(--sun);border-radius:14px;padding:10px 14px;margin-top:10px;font-size:15px}
+.btn{border:0;border-radius:14px;padding:12px 20px;font-weight:800;min-height:48px;background:var(--leaf);color:#fff}
+.btn.ghost{background:transparent;color:var(--leaf);border:2px solid var(--leaf)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.intro{border-left:6px solid var(--leaf);}
+.intro h3{font-size:20px;margin-bottom:6px}
+.intro ul{margin:.3em 0;padding-left:1.2em}
+.big{font:800 64px "Baloo 2";line-height:1}
+.mist{border-left:5px solid var(--bad)}
+.ribbon{font:14px/1.2 system-ui,sans-serif;border:1px solid #9aa;border-radius:8px;overflow:hidden;background:#f6f7f9;color:#222;min-width:300px}
+.ribbon .tabs{display:flex;background:#2b579a;color:#fff}
+.ribbon .tabs span{padding:6px 10px}
+.ribbon .tabs span.on{background:#f6f7f9;color:#2b579a;font-weight:700;border-radius:6px 6px 0 0}
+.ribbon .tools{display:flex;gap:6px;padding:8px;flex-wrap:wrap}
+.ribbon .tools span{border:1px solid #ccd;border-radius:6px;padding:6px 8px;background:#fff}
+.ribbon .tools span.on{border:2px solid #f5a623;background:#fff3d6;font-weight:700}
+.cyc{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+.cyc .st{display:grid;justify-items:center;background:var(--leaf2);border-radius:14px;padding:8px 10px;min-width:78px;font-size:13px;font-weight:800}
+.cyc .st .e{font-size:34px;line-height:1.1}
+.cyc .ar{font-size:22px;color:var(--leaf);font-weight:800}
+.chipset{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:30px;padding:6px 14px;min-height:42px}
+.chip.on{border-color:var(--leaf);background:var(--leaf2);font-weight:800}
+.speech{background:light-dark(#fffdf3,#1d2a22);border:2px solid var(--sun);border-radius:18px;padding:16px 18px;font-size:18px;line-height:1.7}
+.speech mark{background:light-dark(#ffe9a8,#5a4a14);color:inherit;border-radius:4px;padding:0 3px}
+.sym{display:inline-grid;justify-items:center;gap:4px;font-size:13px;font-weight:800}
+body.compact header.top{padding:8px 0 12px}body.compact header.top p{display:none}body.compact header.top h1{font-size:26px}body.compact .toolbar{margin-bottom:0;float:right}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header.top .toolbar,.row,.back{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="toolbar"><button class="tbtn" id="themeBtn" type="button" aria-label="Ganti tema terang/gelap">🌓 Tema</button></div>
+<h1>🌱 Kebun Latihan Porto 2</h1>
+<p>Latihan review kelas 3 SD per mata pelajaran. Mulai dari level 🌱 mudah, naik ke 🌿 sedang, lalu 🌳 tantangan. Setiap pilihan jawaban punya alasan, jadi kamu tahu <b>kenapa</b> benar atau salah.</p>
+</div></header>
+<main><div class="wrap" id="app" aria-live="polite"></div></main>
+<script>
+// ---------- Illustration helpers ----------
+const F = {
+  clock(h, m) {
+    const cx = 80, cy = 80, r = 70;
+    let t = `<svg viewBox="0 0 160 160" width="170" role="img" aria-label="Jam analog"><circle cx="80" cy="80" r="74" fill="#fffdf3" stroke="#2f7d4f" stroke-width="6"/>`;
+    for (let i = 0; i < 60; i++) {
+      const a = i * 6 * Math.PI / 180, l = i % 5 ? 4 : 9;
+      t += `<line x1="${cx + Math.sin(a) * (r - 2)}" y1="${cy - Math.cos(a) * (r - 2)}" x2="${cx + Math.sin(a) * (r - 2 - l)}" y2="${cy - Math.cos(a) * (r - 2 - l)}" stroke="#334" stroke-width="${i % 5 ? 1 : 2.5}"/>`;
+    }
+    for (let n = 1; n <= 12; n++) {
+      const a = n * 30 * Math.PI / 180;
+      t += `<text x="${cx + Math.sin(a) * 50}" y="${cy - Math.cos(a) * 50 + 6}" text-anchor="middle" font-size="16" font-weight="800" fill="#1b2a21" font-family="Nunito,sans-serif">${n}</text>`;
+    }
+    const ha = ((h % 12) * 30 + m * 0.5) * Math.PI / 180, ma = m * 6 * Math.PI / 180;
+    t += `<line x1="80" y1="80" x2="${80 + Math.sin(ha) * 34}" y2="${80 - Math.cos(ha) * 34}" stroke="#c62828" stroke-width="7" stroke-linecap="round"/>`;
+    t += `<line x1="80" y1="80" x2="${80 + Math.sin(ma) * 56}" y2="${80 - Math.cos(ma) * 56}" stroke="#1f5d9a" stroke-width="4.5" stroke-linecap="round"/>`;
+    return t + `<circle cx="80" cy="80" r="5" fill="#1b2a21"/></svg>`;
+  },
+  ladder(kind) {
+    const u = kind === 'berat' ? ['kg', 'hg', 'dag', 'g', 'dg', 'cg', 'mg'] : ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'];
+    const sub = kind === 'berat' ? { 1: '= ons' } : {};
+    let t = `<svg viewBox="0 0 440 230" width="440" role="img" aria-label="Tangga satuan ${kind}">`;
+    const cols = ['#2f7d4f', '#3b8f5e', '#4aa06d', '#f5a623', '#4aa06d', '#3b8f5e', '#2f7d4f'];
+    u.forEach((s, i) => {
+      const x = 10 + i * 58, y = 20 + i * 26;
+      t += `<rect x="${x}" y="${y}" width="56" height="${200 - y}" rx="6" fill="${cols[i]}"/>`;
+      t += `<text x="${x + 28}" y="${y + 22}" text-anchor="middle" fill="#fff" font-size="17" font-weight="800" font-family="Nunito,sans-serif">${s}</text>`;
+      if (sub[i]) t += `<text x="${x + 28}" y="${y + 40}" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Nunito,sans-serif">${sub[i]}</text>`;
+    });
+    t += `<text x="300" y="40" font-size="14" font-weight="800" fill="#c62828" font-family="Nunito,sans-serif">⬇ turun 1 anak tangga: × 10</text>`;
+    t += `<text x="300" y="60" font-size="14" font-weight="800" fill="#1f5d9a" font-family="Nunito,sans-serif">⬆ naik 1 anak tangga: : 10</text>`;
+    return t + `<text x="220" y="222" text-anchor="middle" font-size="13" fill="#5d6d63" font-family="Nunito,sans-serif">besar ⟶ kecil</text></svg>`;
+  },
+  boxes(n, m, e) {
+    let t = '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">';
+    for (let i = 0; i < n; i++) t += `<div style="border:3px solid #2f7d4f;border-radius:12px;padding:6px 8px;font-size:24px;max-width:120px;text-align:center;background:var(--card)">${e.repeat(m)}</div>`;
+    return t + '</div>';
+  },
+  sym(n, size = 86) {
+    const s = `<svg viewBox="0 0 100 100" width="${size}" role="img" aria-label="Simbol sila ${n}">`;
+    if (n === 1) {
+      let p = [];
+      for (let i = 0; i < 10; i++) { const a = (i * 36 - 90) * Math.PI / 180, R = i % 2 ? 15 : 36; p.push((50 + Math.cos(a) * R).toFixed(1) + ',' + (53 + Math.sin(a) * R).toFixed(1)); }
+      return s + `<rect width="100" height="100" rx="10" fill="#111"/><polygon points="${p.join(' ')}" fill="#f5c542" stroke="#b8860b" stroke-width="1.5"/></svg>`;
+    }
+    if (n === 2) {
+      let t = s + `<rect width="100" height="100" rx="10" fill="#c62828"/>`;
+      for (let i = 0; i < 16; i++) {
+        const a = i * 22.5 * Math.PI / 180, x = 50 + Math.cos(a) * 32, y = 50 + Math.sin(a) * 32;
+        t += i % 2 ? `<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="#f5c542" stroke-width="3"/>` : `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" fill="none" stroke="#f5c542" stroke-width="3" transform="rotate(${i * 22.5} ${x} ${y})"/>`;
+      }
+      return t + '</svg>';
+    }
+    if (n === 3) return s + `<rect width="100" height="100" rx="10" fill="#fff" stroke="#bbb"/><rect x="45" y="55" width="10" height="32" fill="#7b4a21"/><path d="M45 87 l-10 6 M55 87 l10 6" stroke="#7b4a21" stroke-width="4"/><circle cx="50" cy="38" r="22" fill="#2e8b3a"/><circle cx="30" cy="48" r="15" fill="#2e8b3a"/><circle cx="70" cy="48" r="15" fill="#2e8b3a"/><circle cx="50" cy="56" r="14" fill="#2e8b3a"/></svg>`;
+    if (n === 4) return s + `<rect width="100" height="100" rx="10" fill="#c62828"/><path d="M28 36 C14 30 12 14 20 10 C22 22 30 26 38 30Z M72 36 C86 30 88 14 80 10 C78 22 70 26 62 30Z" fill="#f2f2f2"/><path d="M30 30 Q50 22 70 30 L72 52 Q68 78 50 86 Q32 78 28 52Z" fill="#111"/><ellipse cx="50" cy="74" rx="13" ry="9" fill="#f2f2f2"/><circle cx="40" cy="46" r="4" fill="#f2f2f2"/><circle cx="60" cy="46" r="4" fill="#f2f2f2"/><circle cx="45" cy="74" r="2.2" fill="#111"/><circle cx="55" cy="74" r="2.2" fill="#111"/></svg>`;
+    let t = s + `<rect width="100" height="100" rx="10" fill="#fff" stroke="#bbb"/><path d="M34 92 Q26 50 34 10" stroke="#b8860b" stroke-width="3" fill="none"/>`;
+    for (let i = 0; i < 8; i++) { const y = 18 + i * 9; t += `<ellipse cx="${28 + (i % 2) * 2}" cy="${y}" rx="5" ry="3" fill="#f5c542" transform="rotate(-30 28 ${y})"/><ellipse cx="${38}" cy="${y + 3}" rx="5" ry="3" fill="#f5c542" transform="rotate(30 38 ${y + 3})"/>`; }
+    t += `<path d="M66 92 Q74 50 66 10" stroke="#2e7d32" stroke-width="3" fill="none"/>`;
+    for (let i = 0; i < 4; i++) { const y = 20 + i * 18; t += `<path d="M68 ${y + 6} l10 -4 l-2 10z" fill="#2e7d32"/><circle cx="74" cy="${y}" r="6" fill="#fff" stroke="#999"/>`; }
+    return t + '</svg>';
+  },
+  cocoon: `<svg viewBox="0 0 30 40" width="30" height="40"><path d="M15 2 v4" stroke="#6b4b2a" stroke-width="2"/><ellipse cx="15" cy="23" rx="9" ry="15" fill="#a67c52"/><path d="M8 18 q7 3 14 0 M7 25 q8 3 16 0 M8 32 q7 3 14 0" stroke="#6b4b2a" fill="none"/></svg>`,
+  wiggle: `<svg viewBox="0 0 40 30" width="40" height="30"><path d="M4 15 q6 -10 12 0 t12 0 t10 0" stroke="#5d4037" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+  tadpole: `<svg viewBox="0 0 44 30" width="44" height="30"><ellipse cx="12" cy="15" rx="9" ry="8" fill="#37474f"/><path d="M20 15 q8 -8 22 -2 q-12 2 -22 6z" fill="#37474f"/></svg>`,
+  cycle(list, loop = true) {
+    return `<div class="cyc">` + list.map((s, i) => `<div class="st"><span class="e">${s[0]}</span>${s[1]}</div>` + (i < list.length - 1 ? '<span class="ar">➜</span>' : '')).join('') + (loop ? '<span class="ar" title="kembali ke awal">↺</span>' : '') + `</div>`;
+  },
+  ribbon(tab, tool, tools) {
+    const tabs = ['File', 'Home', 'Insert', 'Design', 'Layout'];
+    return `<div class="ribbon" aria-label="Contoh menu Microsoft Word"><div class="tabs">${tabs.map(x => `<span class="${x === tab ? 'on' : ''}">${x}</span>`).join('')}</div><div class="tools">${(tools || []).map(x => `<span class="${x === tool ? 'on' : ''}">${x}</span>`).join('')}</div></div>`;
+  }
+};
+const CYC = {
+  kupu: () => F.cycle([['🥚', 'Telur'], ['🐛', 'Ulat (larva)'], [F.cocoon, 'Kepompong (pupa)'], ['🦋', 'Kupu-kupu (imago)']]),
+  nyamuk: () => F.cycle([['🥚', 'Telur'], [F.wiggle, 'Jentik (larva)'], [F.cocoon, 'Pupa'], ['🦟', 'Nyamuk']]),
+  belalang: () => F.cycle([['🥚', 'Telur'], ['<span style="font-size:22px">🦗</span>', 'Nimfa'], ['🦗', 'Belalang dewasa']]),
+  ayam: () => F.cycle([['🥚', 'Telur'], ['🐣', 'Menetas'], ['🐥', 'Anak ayam'], ['🐔', 'Ayam dewasa']]),
+  katak: () => F.cycle([['🥚', 'Telur'], [F.tadpole, 'Berudu'], ['🐸', 'Katak']])
+};
+
+// ---------- State ----------
+const KEY = 'kebun-porto2-v1';
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+const best = (sid, li) => (store[sid + '-' + li] || 0);
+const starsFor = p => p >= 0.9 ? 3 : p >= 0.7 ? 2 : p >= 0.5 ? 1 : 0;
+const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const $app = document.getElementById('app');
+const SEEDS = ['🌱', '🌿', '🌳', '🏆'];
+const LVL = ['Mudah', 'Sedang', 'Tantangan', 'Juara'];
+
+// theme
+(function () {
+  const t = localStorage.getItem('kebun-theme'); if (t) document.documentElement.dataset.theme = t;
+  document.getElementById('themeBtn').onclick = () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const nx = cur === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = nx; localStorage.setItem('kebun-theme', nx);
+  };
+})();
+
+// speech
+function say(text, lang) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g, ' ').replace(/_{2,}/g, ' blank ').replace(/\s+/g, ' '));
+  u.lang = lang; u.rate = 0.9;
+  const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2)));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+
+// ---------- Views ----------
+function subjectProgress(s) {
+  let got = 0; s.levels.forEach((l, i) => got += best(s.id, i)); return { got, max: s.levels.length * 3 };
+}
+function home() {
+  let total = 0, max = 0;
+  const cards = SUBJ.map(s => {
+    const p = subjectProgress(s); total += p.got; max += p.max;
+    return `<button class="card subj" onclick="go('#/s/${s.id}')"><span class="ic" style="background:${s.bg}">${s.icon}</span><span style="flex:1"><b>${s.name}</b><span class="muted">${s.blurb}</span><span class="bar"><i style="width:${p.got / p.max * 100}%"></i></span><span class="muted">⭐ ${p.got} / ${p.max}</span></span></button>`;
+  }).join('');
+  $app.innerHTML = `<div class="card" style="margin-bottom:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span class="big">⭐ ${total}</span><div style="flex:1;min-width:220px"><b>Bintang kebunmu</b><div class="muted">Pilih mata pelajaran. Kerjakan level dari atas ke bawah. Kalau salah, baca alasannya, lalu coba lagi bagian yang salah.</div></div><button class="btn" onclick="go('#/mix')">⚡ Ujian Kilat Campuran</button></div><div class="grid">${cards}</div>
+  <p class="muted" style="margin-top:18px">Bintang tersimpan di perangkat dan browser ini saja. <button class="back" style="padding:0;min-height:0" onclick="if(confirm('Hapus semua bintang?')){store={};save();home()}">Hapus progres</button></p>`;
+  document.title = 'Kebun Latihan Porto 2 · SD 3';
+}
+function subject(id) {
+  const s = SUBJ.find(x => x.id === id); if (!s) return home();
+  const lv = s.levels.map((l, i) => `<button class="card lv" onclick="go('#/s/${s.id}/${i}')"><span class="seed">${SEEDS[i]}</span><span style="flex:1"><span class="pill">Level ${i + 1} · ${LVL[i]}</span><b>${l.title}</b><span class="muted">${l.qs.length} soal · ${l.sub}</span></span><span class="stars" aria-label="${best(s.id, i)} bintang">${starStr(best(s.id, i))}</span></button>`).join('');
+  $app.innerHTML = `<button class="back" onclick="go('#/')">← Semua pelajaran</button>
+  <div style="display:flex;gap:14px;align-items:center;margin:6px 0 14px"><span class="ic" style="background:${s.bg}">${s.icon}</span><div><h2 style="font-size:34px">${s.name}</h2><div class="muted">${s.blurb}</div></div></div>
+  <div class="card intro" style="margin-bottom:14px"><h3>📋 Yang akan dinilai (kisi-kisi)</h3><ul>${s.kisi.map(k => `<li>${k}</li>`).join('')}</ul></div>
+  <div class="stack">${lv}</div>${s.extra ? s.extra() : ''}`;
+  document.title = s.name + ' · Kebun Latihan Porto 2';
+}
+
+let Q = null; // current quiz state
+function startQuiz(sid, li, onlyIdx) {
+  const s = SUBJ.find(x => x.id === sid), l = s.levels[li];
+  let items = l.qs.map((q, i) => ({ q, i, s }));
+  if (onlyIdx) items = items.filter(x => onlyIdx.includes(x.i));
+  Q = { sid, li, items, pos: 0, right: 0, wrong: [], answered: false, retry: !!onlyIdx, title: l.title, intro: l.intro, s };
+  Q.showIntro = !!l.intro && !onlyIdx;
+  renderQ();
+}
+function startMix() {
+  let pool = [];
+  SUBJ.forEach(s => s.levels.forEach(l => l.qs.forEach((q, i) => pool.push({ q, i, s }))));
+  pool = shuffle(pool).slice(0, 15);
+  Q = { sid: null, items: pool, pos: 0, right: 0, wrong: [], answered: false, title: 'Ujian Kilat Campuran', mix: true };
+  renderQ();
+}
+function renderQ() {
+  if (Q.showIntro) {
+    $app.innerHTML = `<div class="quiz"><button class="back" onclick="go('#/s/${Q.sid}')">← Kembali</button><div class="card intro"><h3>💡 Ingat dulu, yuk!</h3>${Q.intro}</div><div class="row"><button class="btn" onclick="Q.showIntro=false;renderQ()">Mulai latihan ➜</button></div></div>`;
+    return;
+  }
+  const it = Q.items[Q.pos], q = it.q, s = it.s;
+  Q.order = shuffle(q.o.map((o, k) => k));
+  Q.answered = false;
+  const lang = s.lang || 'id-ID';
+  $app.innerHTML = `<div class="quiz"><div class="qhead"><button class="back" onclick="${Q.mix ? "go('#/')" : `go('#/s/${Q.sid}')`}">← Keluar</button><span class="muted">${Q.mix ? s.icon + ' ' + s.name : Q.title} · Soal ${Q.pos + 1} dari ${Q.items.length}</span></div>
+  <div class="prog"><i style="width:${Q.pos / Q.items.length * 100}%;background:${s.col}"></i></div>
+  <div class="card">${q.p ? `<div class="passage">${q.p}</div>` : ''}
+  <div class="qt">${q.q}${'speechSynthesis' in window ? ` <button class="say" aria-label="Dengarkan soal" onclick="say(${JSON.stringify((q.p ? q.p + '. ' : '') + q.q).replace(/"/g, '&quot;')},'${lang}')">🔊</button>` : ''}</div>
+  ${q.f ? `<div class="fig">${typeof q.f === 'function' ? q.f() : q.f}</div>` : ''}
+  <div class="opts">${Q.order.map((k, n) => `<button class="opt" data-k="${k}" onclick="pick(${k})"><span class="k">${'ABCD'[n]}</span><span><span class="ot">${q.o[k][0]}</span><span class="why" hidden></span></span></button>`).join('')}</div>
+  <div id="after"></div></div></div>`;
+  const first = $app.querySelector('.opt'); if (first) first.focus({ preventScroll: true });
+}
+function pick(k) {
+  if (Q.answered) return; Q.answered = true;
+  const it = Q.items[Q.pos], q = it.q, ok = k === 0;
+  if (ok) Q.right++; else Q.wrong.push(it);
+  $app.querySelectorAll('.opt').forEach(b => {
+    const kk = +b.dataset.k; b.disabled = true;
+    const w = b.querySelector('.why'); w.hidden = false;
+    if (kk === 0) { b.classList.add('ok'); w.innerHTML = `<b>✔ Benar:</b> ${q.o[0][1]}`; }
+    else { if (kk === k) b.classList.add('no'); else b.classList.add('dim'); w.classList.add('x'); w.innerHTML = `<b>✘ ${kk === k ? 'Pilihanmu kurang tepat' : 'Salah'}:</b> ${q.o[kk][1]}`; }
+  });
+  const last = Q.pos === Q.items.length - 1;
+  document.getElementById('after').innerHTML = `<div class="verdict ${ok ? 'ok' : 'no'}">${ok ? pickOne(['Hebat! Jawabanmu tepat. 🎉', 'Betul sekali! 🌟', 'Mantap, alasanmu pasti kuat! 💪']) : 'Belum tepat. Baca alasan di setiap pilihan, lalu ingat jawaban yang hijau. 🌱'}</div>${q.t ? `<div class="tip">💡 ${q.t}</div>` : ''}<div class="row"><button class="btn" id="nextBtn" onclick="nextQ()">${last ? 'Lihat hasil ➜' : 'Soal berikutnya ➜'}</button></div>`;
+  document.getElementById('nextBtn').focus({ preventScroll: true });
+}
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+function nextQ() { Q.pos++; if (Q.pos >= Q.items.length) return result(); renderQ(); window.scrollTo({ top: 0 }); }
+function result() {
+  const n = Q.items.length, p = Q.right / n, st = starsFor(p);
+  if (!Q.mix && !Q.retry) { const k = Q.sid + '-' + Q.li; if (st > (store[k] || 0)) { store[k] = st; save(); } }
+  if (!Q.mix && Q.retry && Q.wrong.length === 0) { const k = Q.sid + '-' + Q.li; if ((store[k] || 0) < 1) { store[k] = 1; save(); } }
+  const msg = p === 1 ? 'Sempurna! Semua benar. 🏆' : p >= 0.7 ? 'Bagus sekali! Tinggal sedikit lagi. 🌿' : p >= 0.5 ? 'Lumayan! Ulangi yang salah supaya makin kuat. 🌱' : 'Tidak apa-apa. Baca lagi “Ingat dulu”, lalu coba lagi pelan-pelan. 💚';
+  const mist = Q.wrong.map(it => `<div class="card mist"><div class="muted">${Q.mix ? it.s.icon + ' ' + it.s.name : ''}</div><b>${it.q.q}</b><div style="margin-top:6px">✔ <b>${it.q.o[0][0]}</b></div><div class="muted">${it.q.o[0][1]}</div></div>`).join('');
+  const s = Q.mix ? null : SUBJ.find(x => x.id === Q.sid);
+  const hasNext = s && Q.li < s.levels.length - 1;
+  $app.innerHTML = `<div class="quiz"><div class="card" style="text-align:center"><div class="big">${Q.right}/${n}</div><div class="stars" style="font-size:34px;margin:6px 0">${starStr(st)}</div><h2 style="font-size:26px">${msg}</h2>${Q.retry ? '<p class="muted">Ini latihan ulang soal yang salah. Bintang level hanya dari latihan penuh.</p>' : ''}</div>
+  ${Q.wrong.length ? `<h3 style="margin:18px 0 8px">Yang perlu diingat lagi</h3><div class="stack">${mist}</div>` : ''}
+  <div class="row">${Q.wrong.length && !Q.mix ? `<button class="btn" onclick="startQuiz('${Q.sid}',${Q.li},[${Q.wrong.map(w => w.i).join(',')}])">🔁 Ulangi yang salah (${Q.wrong.length})</button>` : ''}
+  ${Q.mix ? `<button class="btn" onclick="startMix()">⚡ Ujian kilat baru</button><button class="btn ghost" onclick="go('#/')">Beranda</button>` : `<button class="btn ghost" onclick="startQuiz('${Q.sid}',${Q.li})">Ulangi level</button>${hasNext ? `<button class="btn" onclick="go('#/s/${Q.sid}/${Q.li + 1}')">Level berikutnya ➜</button>` : ''}<button class="btn ghost" onclick="go('#/s/${Q.sid}')">Daftar level</button>`}</div></div>`;
+  window.scrollTo({ top: 0 });
+}
+
+// ---------- English speech builder ----------
+const ANIMALS = {
+  elephant: { name: 'an elephant', body: 'big', has: 'four legs, big ears and a long trunk', color: 'grey', lives: 'in the forest', eats: 'grass, leaves and fruits', walk: 1, climb: 0, swim: 1, fly: 0 },
+  penguin: { name: 'a penguin', body: 'small', has: 'two legs, wings and feathers', color: 'black and white', lives: 'in the ice and snow', eats: 'fish', walk: 1, climb: 0, swim: 1, fly: 0 },
+  fish: { name: 'a fish', body: 'small', has: 'fins, a tail and scales', color: 'orange', lives: 'in the ocean', eats: 'small plants and tiny animals', walk: 0, climb: 0, swim: 1, fly: 0 },
+  cat: { name: 'a cat', body: 'small', has: 'four legs, a tail and fur', color: 'white', lives: 'at home', eats: 'fish and meat', walk: 1, climb: 1, swim: null, fly: 0 },
+  monkey: { name: 'a monkey', body: 'small', has: 'two arms, two legs and a long tail', color: 'brown', lives: 'in the forest', eats: 'bananas and fruits', walk: 1, climb: 1, swim: null, fly: 0 },
+  camel: { name: 'a camel', body: 'big', has: 'four legs, a long neck and a hump', color: 'brown', lives: 'in the desert', eats: 'grass and plants', walk: 1, climb: 0, swim: null, fly: 0 },
+  parrot: { name: 'a parrot', body: 'small', has: 'two legs, wings and feathers', color: 'green, red and yellow', lives: 'in the forest', eats: 'seeds, nuts and fruits', walk: 1, climb: 1, swim: 0, fly: 1 }
+};
+let SP = { animal: 'elephant', me: '' };
+function speechBuilder() {
+  return `<div class="card" style="margin-top:16px" id="sb"><h3 style="font-size:22px">🎤 Latihan Bicara: My Favorite Animal</h3><p class="muted">Ini untuk ujian praktik. Pilih hewan, tulis namamu, lalu tekan 🔊 untuk mendengar contoh pengucapan. Bacalah keras-keras dengan percaya diri!</p>
+  <label><b>My name is</b> <input id="spName" value="${esc(SP.me)}" placeholder="namamu" style="font:inherit;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)" oninput="SP.me=this.value;drawSpeech()"></label>
+  <div class="chipset">${Object.keys(ANIMALS).map(a => `<button class="chip ${a === SP.animal ? 'on' : ''}" onclick="SP.animal='${a}';document.querySelectorAll('#sb .chip').forEach(c=>c.classList.toggle('on',c.textContent==='${a}'));drawSpeech()">${a}</button>`).join('')}</div>
+  <div id="spOut"></div><div class="row"><button class="btn" onclick="say(document.getElementById('spText').innerText,'en-US')">🔊 Dengarkan</button><button class="btn ghost" onclick="speechSynthesis&&speechSynthesis.cancel()">⏹ Berhenti</button></div></div>`;
+}
+function drawSpeech() {
+  const a = ANIMALS[SP.animal], nm = SP.me.trim() || '______';
+  const ab = ['walk', 'climb', 'swim', 'fly'].filter(k => a[k] !== null).map(k => `<li>It <mark>${a[k] ? 'can' : "can't"}</mark> ${k}.</li>`).join('');
+  const el = document.getElementById('spOut'); if (!el) return;
+  el.innerHTML = `<div class="speech" id="spText">Assalamualaikum warahmatullahi wabarakatuh.<br>Good morning, everyone!<br>My name is <mark>${esc(nm)}</mark>.<br>Today, I'm going to tell you about my favorite animal.<br>My favorite animal is <mark>${a.name}</mark>.<br>Its body is <mark>${a.body}</mark>.<br>It has <mark>${a.has}</mark>.<br>Its color is <mark>${a.color}</mark>.<br>It lives <mark>${a.lives}</mark>.<br>It eats <mark>${a.eats}</mark>.<br>Here are some things my favorite animal can and can't do.<ul style="margin:.2em 0">${ab}</ul>That's all about my favorite animal. Thank you!</div>`;
+}
+
+// ---------- Router ----------
+function go(h) { if (location.hash === h) route(); else location.hash = h; }
+function route() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const h = location.hash.replace(/^#\/?/, '').split('/');
+  document.body.classList.toggle('compact', !!h[0]);
+  if (h[0] === 's' && h[2] !== undefined) startQuiz(h[1], +h[2]);
+  else if (h[0] === 's') { subject(h[1]); if (h[1] === 'eng') drawSpeech(); }
+  else if (h[0] === 'mix') startMix();
+  else home();
+  window.scrollTo({ top: 0 });
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('keydown', e => {
+  if (!Q || !document.querySelector('.opt')) return;
+  const i = '1234abcd'.indexOf(e.key.toLowerCase());
+  if (i >= 0 && !Q.answered) { const b = document.querySelectorAll('.opt')[i % 4]; if (b) b.click(); }
+});
+
+// ---------- Question banks ----------
+// Format: {q: question, p: passage (optional), f: figure (optional), o: [[option, reason], ...], t: tip}
+// The FIRST option is always the correct one. Options are shuffled on screen.
+const SUBJ = [];
+
+// ===== MATEMATIKA =====
+SUBJ.push({
+  id: 'mat', name: 'Matematika', icon: '🔢', bg: '#ffe7c2', col: '#f08c00', lang: 'id-ID',
+  blurb: 'Perkalian, pembagian, satuan panjang, berat, waktu, soal cerita',
+  kisi: ['Operasi hitung perkalian', 'Operasi hitung pembagian', 'Konversi satuan panjang', 'Konversi satuan berat', 'Konversi satuan waktu', 'Soal cerita sederhana'],
+  levels: [
+    {
+      title: 'Perkalian & Pembagian', sub: 'konsep dan sifat-sifatnya',
+      intro: `<ul><li><b>Perkalian</b> = penjumlahan berulang. <b>3 × 4</b> artinya angka 4 dijumlahkan 3 kali: 4 + 4 + 4 = 12.</li><li>Cara <b>kotak</b>: angka depan = banyak kotak, angka belakang = isi tiap kotak.</li></ul><div class="fig">${F.boxes(3, 4, '🍪')}</div><ul><li><b>Pembagian</b> = kebalikan perkalian, bisa ditulis sebagai pengurangan berulang. 15 : 5 → 15 − 5 − 5 − 5 = 0 (dikurangi 3 kali), jadi hasilnya 3.</li><li>Dikali 0 hasilnya 0. Dikali 1 hasilnya angka itu sendiri.</li><li>Hasil kali 5 selalu berakhiran 5 atau 0.</li></ul>`,
+      qs: [
+        { q: 'Hasil dari 3 × 4 adalah ....', f: () => F.boxes(3, 4, '🍪'), o: [['12', '3 × 4 berarti 3 kotak, tiap kotak berisi 4. Jadi 4 + 4 + 4 = 12.'], ['7', '7 adalah hasil 3 + 4. Itu penjumlahan, bukan perkalian.'], ['16', '16 adalah hasil 4 × 4. Angka pertama di soal adalah 3, bukan 4.'], ['34', 'Ini hanya angka 3 dan 4 yang ditulis berdampingan, bukan hasil hitungan.']] },
+        { q: 'Bentuk penjumlahan berulang dari 3 × 4 adalah ....', o: [['4 + 4 + 4', 'Di modul, 3 × 4 artinya angka 4 dijumlahkan sebanyak 3 kali.'], ['3 + 3 + 3 + 3', 'Hasilnya memang 12 juga, tetapi ini bentuk dari 4 × 3 (angka 3 dijumlahkan 4 kali).'], ['3 + 4 + 3 + 4', 'Penjumlahan berulang harus menjumlahkan angka yang sama. Hasilnya juga 14, bukan 12.'], ['3 + 4', 'Ini hanya 3 + 4 = 7, belum perkalian.']], t: 'Angka di depan = berapa kali dijumlahkan. Angka di belakang = angka yang dijumlahkan.' },
+        { q: '0 × 8 = ....', o: [['0', 'Berapa pun yang dikali 0 hasilnya selalu 0.'], ['8', '8 adalah hasil 1 × 8. Dikali 1 hasilnya angka itu sendiri, tetapi dikali 0 hasilnya 0.'], ['80', '80 adalah 10 × 8. Angka 0 di depan bukan berarti 10.'], ['1', 'Tidak ada aturan hasil 1 di sini. Ingat: dikali nol selalu nol.']] },
+        { q: '1 × 7 = ....', o: [['7', 'Bilangan dikali 1 hasilnya bilangan itu sendiri.'], ['1', 'Kebalikannya: hasilnya bukan 1, melainkan angka yang dikali, yaitu 7.'], ['8', '8 adalah 1 + 7. Itu penjumlahan.'], ['0', '0 hanya jika dikali 0.']] },
+        { q: 'Hasil pembagian 9 : 9 adalah ....', o: [['1', 'Bilangan dibagi dirinya sendiri hasilnya 1. Cek: 1 × 9 = 9.'], ['0', '0 terjadi kalau 0 dibagi bilangan, misalnya 0 : 9 = 0. Di sini 9 dibagi 9.'], ['9', '9 adalah hasil 9 : 1, bukan 9 : 9.'], ['18', '18 adalah 9 + 9. Itu penjumlahan.']] },
+        { q: 'Bentuk pengurangan berulang yang benar untuk 15 : 5 adalah ....', o: [['15 − 5 − 5 − 5 = 0', '5 dikurangkan 3 kali sampai habis. Jadi 15 : 5 = 3.'], ['15 − 5 − 5 = 0', '15 − 5 − 5 masih sisa 5, belum 0. Kurang satu kali pengurangan.'], ['15 − 5 − 5 − 5 − 5 = 0', 'Terlalu banyak. Setelah dikurangi 3 kali hasilnya sudah 0, tidak bisa dikurangi 5 lagi.'], ['15 − 3 − 3 − 3 = 0', 'Yang dikurangkan harus angka pembaginya, yaitu 5. Lagipula 15 − 9 = 6, bukan 0.']] },
+        { q: 'Pembagian adalah kebalikan dari ....', o: [['perkalian', 'Benar. 20 : 4 = 5 karena 5 × 4 = 20. Jadi pembagian bisa dicek dengan perkalian.'], ['penjumlahan', 'Kebalikan penjumlahan adalah pengurangan.'], ['pengurangan', 'Kebalikan pengurangan adalah penjumlahan.'], ['pembagian', 'Sesuatu tidak bisa menjadi kebalikan dirinya sendiri.']] },
+        { q: 'Hasil perkalian dengan 5 (5, 10, 15, 20, ...) selalu berakhiran angka ....', o: [['5 atau 0', 'Polanya 5, 0, 5, 0: 5, 10, 15, 20, 25, 30, ...'], ['genap', '5, 15, dan 25 adalah bilangan ganjil, jadi tidak selalu genap.'], ['2 atau 4', 'Tidak ada hasil kali 5 yang berakhiran 2 atau 4.'], ['1', 'Lihat polanya: 5, 10, 15. Tidak ada yang berakhiran 1.']] },
+        { q: 'Dokter menulis obat “3 × 1 tablet” sehari. Artinya ....', o: [['1 tablet diminum 3 kali sehari', 'Seperti contoh di modul: 3 × 1 berarti 1 tablet, sebanyak 3 kali.'], ['3 tablet diminum sekaligus', 'Ini contoh salah paham yang disebut di modul. Hasilnya sama-sama 3 tablet, tetapi caranya berbeda dan berbahaya kalau sekaligus.'], ['1 tablet setiap 3 hari', 'Tulisan “sehari” menunjukkan dalam satu hari diminum 3 kali.'], ['3 tablet setiap minggu', 'Tidak ada kata minggu di resep.']], t: 'Hasil yang sama belum tentu artinya sama. Urutan angka dalam perkalian punya makna.' },
+        { q: 'Mana yang hasilnya SAMA dengan 6 × 4?', o: [['4 × 6', 'Sifat pertukaran (komutatif): urutan ditukar, hasilnya tetap 24.'], ['6 + 4', '6 + 4 = 10, bukan 24.'], ['6 × 6', '6 × 6 = 36.'], ['24 × 4', '24 × 4 = 96. 24 adalah hasil, bukan angka yang dikali.']] },
+        { q: '2 × (3 × 4) = (2 × 3) × 4. Ini contoh sifat perkalian ....', o: [['pengelompokan (asosiatif)', 'Angkanya tetap urut 2, 3, 4. Yang berubah hanya tanda kurungnya (kelompoknya). Hasil keduanya 24.'], ['pertukaran (komutatif)', 'Pertukaran mengubah urutan angka, misalnya 3 × 4 = 4 × 3. Di soal urutannya tidak berubah.'], ['penyebaran (distributif)', 'Penyebaran melibatkan penjumlahan, misalnya 3 × (2 + 4) = 3 × 2 + 3 × 4.'], ['identitas', 'Sifat identitas adalah dikali 1, misalnya 7 × 1 = 7.']] },
+        { q: '48 : 6 = ....', o: [['8', 'Cek dengan perkalian: 8 × 6 = 48. Cocok!'], ['7', '7 × 6 = 42, masih kurang 6.'], ['9', '9 × 6 = 54, kelebihan.'], ['42', '42 adalah 48 − 6. Itu pengurangan satu kali saja.']], t: 'Untuk pembagian, cari angka yang kalau dikali pembagi hasilnya bilangan yang dibagi.' }
+      ]
+    },
+    {
+      title: 'Satuan Panjang & Berat', sub: 'alat ukur dan tangga satuan',
+      intro: `<p><b>Tangga satuan panjang</b> (besar ke kecil):</p><div class="fig">${F.ladder('panjang')}</div><p><b>Tangga satuan berat</b>: <b>1 hg = 1 ons</b>, dan 1 kg = 10 ons.</p><div class="fig">${F.ladder('berat')}</div><ul><li>Alat ukur <b>baku</b> hasilnya sama untuk semua orang (penggaris, meteran, rol meter, timbangan).</li><li>Alat ukur <b>tidak baku</b> bisa berbeda-beda (jengkal, depa, langkah kaki).</li></ul>`,
+      qs: [
+        { q: 'Alat ukur yang paling tepat untuk mengukur panjang lapangan adalah ....', o: [['Rol meter', 'Rol meter sangat panjang dan bisa digulung, cocok untuk jarak jauh seperti lapangan.'], ['Termometer', 'Termometer mengukur suhu, bukan panjang.'], ['Penggaris', 'Penggaris bisa mengukur panjang, tetapi terlalu pendek untuk lapangan. Harus dipindah berkali-kali dan mudah salah.'], ['Timbangan', 'Timbangan mengukur berat.']] },
+        { q: 'Contoh alat ukur panjang yang TIDAK baku adalah ....', o: [['Jengkal tangan', 'Panjang jengkal tiap orang berbeda, jadi hasilnya bisa berbeda-beda.'], ['Penggaris', 'Penggaris punya ukuran cm yang sama di mana pun. Itu baku.'], ['Meteran jahit', 'Meteran jahit memakai satuan cm yang sudah disepakati. Itu baku.'], ['Rol meter', 'Rol meter memakai satuan m dan cm. Itu baku.']] },
+        { q: 'Mengapa satuan “foot” (kaki raja) di zaman dulu sering berubah-ubah?', o: [['Karena panjang kaki setiap raja berbeda', 'Persis seperti fakta wow di modul. Ini contoh satuan tidak baku.'], ['Karena raja suka mengganti nama satuan', 'Namanya tetap foot. Yang berubah ukurannya.'], ['Karena penggaris belum diciptakan', 'Masalahnya bukan alatnya, tetapi patokannya berbeda-beda.'], ['Karena kaki raja tumbuh setiap hari', 'Kaki orang dewasa tidak tumbuh lagi. Perbedaannya karena rajanya berganti.']] },
+        { q: 'Urutan tangga satuan panjang dari yang terbesar adalah ....', f: () => F.ladder('panjang'), o: [['km – hm – dam – m – dm – cm – mm', 'Kilo, hekto, deka, meter, desi, senti, mili.'], ['mm – cm – dm – m – dam – hm – km', 'Ini urutan dari yang terKECIL. Soal meminta dari yang terbesar.'], ['km – dam – hm – m – cm – dm – mm', 'hm dan dam tertukar, cm dan dm juga tertukar.'], ['km – m – hm – dam – dm – cm – mm', 'm harus berada di tengah, setelah dam.']] },
+        { q: 'Pada tangga satuan, setiap TURUN satu anak tangga kita ....', o: [['mengalikan dengan 10', 'Satuan makin kecil, jadi angkanya makin besar. 1 m = 10 dm.'], ['membagi dengan 10', 'Membagi 10 dilakukan saat NAIK satu anak tangga.'], ['menambah 10', 'Konversi satuan memakai kali atau bagi, bukan tambah.'], ['mengalikan dengan 100', 'Kali 100 untuk turun DUA anak tangga.']] },
+        { q: 'Panjang pita 6 m. Jika diubah ke milimeter (mm), panjangnya ....', o: [['6.000 mm', 'm → dm → cm → mm turun 3 anak tangga: 6 × 10 × 10 × 10 = 6.000.'], ['60 mm', 'Ini baru turun 1 anak tangga (60 dm).'], ['600 mm', 'Ini baru turun 2 anak tangga (600 cm).'], ['6 mm', 'Satuannya berubah tetapi angkanya belum dikali.']] },
+        { q: 'Jarak Kota A ke Kota B 100 dam. Dalam desimeter (dm) jaraknya ....', o: [['10.000 dm', 'dam → m → dm turun 2 anak tangga: 100 × 100 = 10.000.'], ['1.000 dm', 'Ini baru turun 1 anak tangga, yaitu 1.000 m.'], ['10 dm', 'Ini dibagi, padahal dari dam ke dm itu turun, jadi harus dikali.'], ['100.000 dm', 'Ini turun 3 anak tangga (sampai cm).']] },
+        { q: '500 cm = .... m', o: [['5 m', 'cm → dm → m naik 2 anak tangga: 500 : 100 = 5.'], ['50 m', 'Ini baru naik 1 anak tangga, yaitu 50 dm.'], ['5.000 m', 'Dari cm ke m itu naik, jadi dibagi, bukan dikali.'], ['500 m', 'Satuannya berubah tetapi angkanya belum dibagi.']] },
+        { q: 'Alat ukur yang biasa dipakai untuk menimbang berat badan manusia adalah ....', o: [['Timbangan badan', 'Kita berdiri di atasnya dan angka berat badan terlihat.'], ['Timbangan gantung', 'Timbangan gantung untuk benda yang digantung, misalnya karung atau buah.'], ['Timbangan digital pasar', 'Dipakai pedagang untuk barang belanjaan, tidak untuk orang berdiri.'], ['Rol meter', 'Rol meter mengukur panjang, bukan berat.']] },
+        { q: '1 ons sama dengan ....', f: () => F.ladder('berat'), o: [['1 hg', 'Ons dan hektogram berada di anak tangga yang sama.'], ['1 kg', '1 kg = 10 ons.'], ['1 g', '1 ons = 100 g.'], ['1 dag', '1 ons = 10 dag.']] },
+        { q: '70 hg jika diubah menjadi ons adalah ....', o: [['70 ons', '1 hg = 1 ons, jadi angkanya tetap 70.'], ['7 ons', 'Tidak perlu dibagi, karena hg dan ons di anak tangga yang sama.'], ['700 ons', 'Tidak perlu dikali, karena hg dan ons di anak tangga yang sama.'], ['7.000 ons', 'Ini terlalu besar. hg = ons.']] },
+        { q: '3 kg = .... ons', o: [['30 ons', 'kg → hg (ons) turun 1 anak tangga: 3 × 10 = 30.'], ['3 ons', 'Angkanya harus dikali 10 karena turun 1 anak tangga.'], ['300 ons', 'Ini turun 2 anak tangga (sampai dag).'], ['3.000 ons', '3.000 adalah jumlah GRAM dalam 3 kg, bukan ons.']] },
+        { q: 'Jeruk seberat 15 ons. Dalam centigram (cg) beratnya ....', o: [['150.000 cg', 'ons(hg) → dag → g → dg → cg turun 4 anak tangga: 15 × 10.000 = 150.000.'], ['1.500 cg', '1.500 adalah beratnya dalam GRAM (turun 2 anak tangga).'], ['15.000 cg', '15.000 adalah beratnya dalam dg (turun 3 anak tangga).'], ['1.500.000 cg', 'Ini turun 5 anak tangga, sampai mg.']], t: 'Hitung anak tangganya dulu dengan jari, baru tambahkan angka 0 sebanyak anak tangga.' },
+        { q: 'Mana yang PALING berat?', o: [['25 hg', 'Ubah semua ke ons: 2 kg = 20 ons, 15 ons, 1.900 g = 19 ons, 25 hg = 25 ons. Yang terbesar 25 ons.'], ['2 kg', '2 kg = 20 ons, masih kalah dari 25 hg.'], ['1.900 g', 'Angkanya paling besar, tetapi 1.900 g hanya 19 ons.'], ['15 ons', '15 ons adalah yang paling ringan.']], t: 'Kalau mau membandingkan, samakan dulu satuannya.' }
+      ]
+    },
+    {
+      title: 'Satuan Waktu & Membaca Jam', sub: 'jam, menit, windu, jarum jam',
+      intro: `<ul><li>1 menit = 60 detik · 1 jam = 60 menit · 1 hari = 24 jam · 1 minggu = 7 hari · 1 tahun = 12 bulan</li><li>1 lustrum = 5 tahun · <b>1 windu = 8 tahun</b> · 1 dasawarsa = 10 tahun · 1 abad = 100 tahun</li><li><b style="color:#c62828">Jarum pendek</b> menunjukkan jam. <b style="color:#1f5d9a">Jarum panjang</b> menunjukkan menit: setiap angka = 5 menit.</li></ul><div class="fig">${F.clock(7, 30)}</div><p style="text-align:center" class="muted">Pukul 07.30: jarum pendek di antara 7 dan 8, jarum panjang di angka 6 (6 × 5 = 30 menit).</p>`,
+      qs: [
+        { q: '1 jam = .... menit', o: [['60 menit', 'Satu putaran penuh jarum panjang = 60 menit = 1 jam.'], ['100 menit', 'Satuan waktu tidak memakai kelipatan 10 seperti satuan panjang.'], ['90 menit', '90 menit = 1 jam 30 menit.'], ['3.600 menit', '3.600 adalah jumlah DETIK dalam 1 jam, bukan menit.']] },
+        { q: '1 windu = .... tahun', o: [['8 tahun', 'Windu = 8 tahun.'], ['5 tahun', '5 tahun disebut lustrum.'], ['10 tahun', '10 tahun disebut dasawarsa.'], ['100 tahun', '100 tahun disebut abad.']] },
+        { q: '1 menit = .... detik', o: [['60 detik', 'Benar, 1 menit = 60 detik.'], ['100 detik', 'Satuan waktu memakai 60, bukan 100.'], ['24 detik', '24 itu banyaknya jam dalam sehari.'], ['10 detik', 'Terlalu sedikit. Hitung 1 sampai 60 kira-kira 1 menit.']] },
+        { q: '1 hari = .... jam', o: [['24 jam', 'Jarum pendek berputar 2 kali dalam sehari: 2 × 12 = 24 jam.'], ['12 jam', '12 jam baru setengah hari, karena jam hanya bertuliskan angka 1–12.'], ['60 jam', '60 adalah menit dalam 1 jam.'], ['7 jam', '7 adalah banyak hari dalam 1 minggu.']] },
+        { q: 'Jarum panjang pada jam menunjukkan ....', o: [['menit', 'Jarum panjang menunjukkan menit. Setiap angka bernilai 5 menit.'], ['jam', 'Jam ditunjukkan oleh jarum pendek.'], ['hari', 'Jam dinding tidak menunjukkan hari.'], ['tahun', 'Tahun dilihat di kalender, bukan jam.']] },
+        { q: 'Jam di bawah menunjukkan pukul ....', f: () => F.clock(3, 0), o: [['03.00', 'Jarum pendek di angka 3, jarum panjang di angka 12 (tepat).'], ['12.15', 'Jarumnya tertukar. Jarum panjang (biru) di 12 berarti 0 menit.'], ['03.12', 'Angka 12 pada jarum panjang artinya 0 menit, bukan 12 menit.'], ['06.00', 'Jarum pendek menunjuk angka 3, bukan 6.']] },
+        { q: 'Jam di bawah menunjukkan pukul ....', f: () => F.clock(7, 30), o: [['07.30', 'Jarum panjang di angka 6 → 6 × 5 = 30 menit. Jarum pendek di antara 7 dan 8.'], ['06.30', 'Jarum pendek sudah melewati angka 7, jadi jamnya 7.'], ['07.06', 'Angka 6 pada jarum panjang berarti 30 menit, bukan 6 menit.'], ['08.30', 'Jarum pendek belum sampai angka 8.']] },
+        { q: 'Jam di bawah menunjukkan pukul ....', f: () => F.clock(9, 15), o: [['09.15', 'Jarum panjang di angka 3 → 3 × 5 = 15 menit. Jarum pendek sedikit lewat angka 9.'], ['09.03', 'Angka 3 pada jarum panjang berarti 15 menit.'], ['03.45', 'Jarumnya tertukar. Yang pendek (merah) menunjukkan jam.'], ['09.45', '45 menit kalau jarum panjang di angka 9.']] },
+        { q: '2 jam = .... menit', o: [['120 menit', '2 × 60 = 120.'], ['200 menit', '1 jam bukan 100 menit, melainkan 60 menit.'], ['60 menit', '60 menit baru 1 jam.'], ['26 menit', 'Ini menempelkan angka 2 dan 6 saja.']] },
+        { q: '1 jam 15 menit = .... menit', o: [['75 menit', '60 + 15 = 75.'], ['115 menit', '1 jam = 60 menit, bukan 100 menit.'], ['65 menit', '1 jam diganti 50, padahal harus 60.'], ['16 menit', '1 jam tidak sama dengan 1 menit.']] },
+        { q: '2 windu = .... tahun', o: [['16 tahun', '2 × 8 = 16.'], ['10 tahun', '2 + 8 = 10. Seharusnya dikali.'], ['20 tahun', '20 tahun = 2 dasawarsa.'], ['4 tahun', 'Satu windu saja sudah 8 tahun.']] },
+        { q: 'Rafi mulai belajar pukul 15.00 selama 2 jam. Rafi selesai pukul ....', o: [['17.00', '15 + 2 = 17, jadi pukul 17.00.'], ['15.02', '2 JAM, bukan 2 menit.'], ['13.00', 'Waktu selesai harus lebih akhir, jadi ditambah, bukan dikurangi.'], ['17.30', 'Tidak ada tambahan 30 menit di soal.']] }
+      ]
+    },
+    {
+      title: 'Soal Cerita', sub: 'pilih operasi yang tepat, ada yang 2 langkah',
+      intro: `<p><b>Langkah juara soal cerita:</b></p><ol><li>Baca pelan-pelan. Apa yang <b>diketahui</b>? Apa yang <b>ditanya</b>?</li><li>Pilih operasinya: <b>sama banyak, berkali-kali</b> → kali. <b>Dibagi rata</b> → bagi.</li><li>Kalau satuannya berbeda, <b>samakan dulu</b>.</li><li>Cek lagi jawabanmu: masuk akal tidak?</li></ol>`,
+      qs: [
+        { q: 'Di perpustakaan ada 3 baris buku. Setiap baris 5 buku. Berapa banyak buku seluruhnya?', f: () => F.boxes(3, 5, '📘'), o: [['15 buku', '3 baris yang sama banyak → 3 × 5 = 15.'], ['8 buku', '3 + 5 = 8. Seharusnya dikali karena setiap baris berisi 5.'], ['35 buku', 'Ini angka 3 dan 5 ditempel, bukan dihitung.'], ['2 buku', '5 − 3 = 2. Tidak ada yang diambil.']] },
+        { q: 'Ada 40 tanaman rosela di bedengan greenlab. Guru membaginya kepada 8 siswa sama banyak. Setiap siswa mendapat ....', o: [['5 tanaman', '40 : 8 = 5. Cek: 5 × 8 = 40.'], ['32 tanaman', '40 − 8 = 32. Itu baru dikurangi sekali, bukan dibagi rata.'], ['48 tanaman', 'Tanaman dibagi, jadi tidak mungkin bertambah.'], ['320 tanaman', '40 × 8. Kata “dibagi sama banyak” berarti pembagian.']] },
+        { q: 'Di halaman sekolah ada 5 sepeda motor. Berapa jumlah seluruh rodanya?', o: [['10 roda', 'Setiap motor punya 2 roda. 5 × 2 = 10.'], ['7 roda', '5 + 2 = 7. Seharusnya dikali.'], ['25 roda', '5 × 5. Motor tidak punya 5 roda.'], ['20 roda', '5 × 4. Itu roda mobil, bukan motor.']] },
+        { q: 'Ada 4 kotak kue. Setiap kotak berisi 6 kue. Berapa kue seluruhnya?', f: () => F.boxes(4, 6, '🧁'), o: [['24 kue', '4 × 6 = 24.'], ['10 kue', '4 + 6 = 10. Seharusnya dikali.'], ['20 kue', '4 × 5 = 20. Isi tiap kotak 6, bukan 5.'], ['64 kue', 'Angka ditempel, bukan dihitung.']] },
+        { q: 'Pita 6 m dipotong menjadi 3 bagian sama panjang. Panjang setiap bagian adalah ....', o: [['200 cm', '6 m : 3 = 2 m, dan 2 m = 200 cm.'], ['2 cm', 'Hasil 6 : 3 = 2 itu dalam METER. 2 m = 200 cm, bukan 2 cm.'], ['18 cm', 'Dipotong berarti dibagi, bukan dikali.'], ['20 cm', '2 m turun 2 anak tangga = 200 cm, bukan 20.']], t: 'Perhatikan satuan jawabannya. Kalau berbeda, ubah dulu.' },
+        { q: 'Ayah lari pagi 2 km dan sore 500 m. Berapa meter Ayah berlari seluruhnya?', o: [['2.500 m', '2 km = 2.000 m. 2.000 + 500 = 2.500 m.'], ['502 m', '2 km belum diubah ke meter. Tidak boleh langsung 2 + 500.'], ['700 m', '2 km bukan 200 m. 1 km = 1.000 m.'], ['7 m', 'Ini hanya 2 + 5 tanpa memperhatikan satuan.']] },
+        { q: 'Ibu membeli 2 kg beras dan 5 ons gula. Berapa ons berat belanjaan Ibu?', o: [['25 ons', '2 kg = 20 ons. 20 + 5 = 25 ons.'], ['7 ons', '2 kg harus diubah ke ons dulu, yaitu 20 ons.'], ['205 ons', 'Angka 20 dan 5 ditempel. Seharusnya dijumlah.'], ['10 ons', '2 × 5 = 10. Beras dan gula dijumlah, bukan dikali.']] },
+        { q: 'Siti membaca buku 15 menit setiap hari selama 4 hari. Berapa lama Siti membaca seluruhnya?', o: [['1 jam', '15 × 4 = 60 menit = 1 jam.'], ['19 menit', '15 + 4. Seharusnya dikali karena setiap hari sama 15 menit.'], ['1 jam 15 menit', 'Itu 75 menit. Hasil 15 × 4 = 60 menit saja.'], ['40 menit', '4 × 10 = 40. Setiap hari 15 menit, bukan 10.']] },
+        { q: '24 permen dibagi rata kepada 4 anak. Lalu setiap anak memberi 2 permennya kepada adik. Sisa permen setiap anak ....', o: [['4 permen', 'Langkah 1: 24 : 4 = 6. Langkah 2: 6 − 2 = 4.'], ['6 permen', 'Ini baru langkah pertama. Jangan lupa 2 permen diberikan ke adik.'], ['2 permen', '2 adalah permen yang diberikan, bukan yang tersisa.'], ['20 permen', '24 − 4. Permen dibagi rata dulu, bukan dikurangi 4.']], t: 'Soal 2 langkah: kerjakan satu per satu dan tulis hasil sementara.' },
+        { q: 'Ada 4 bedengan, tiap bedengan 9 tanaman. Semua tanaman dibagi rata ke 6 kelompok. Tiap kelompok merawat ....', o: [['6 tanaman', 'Langkah 1: 4 × 9 = 36 tanaman. Langkah 2: 36 : 6 = 6.'], ['36 tanaman', 'Ini jumlah seluruh tanaman. Belum dibagi ke 6 kelompok.'], ['13 tanaman', '4 + 9 = 13. Seharusnya dikali dulu.'], ['5 tanaman', '5 × 6 = 30, bukan 36.']] },
+        { q: 'Andi berangkat pukul 06.30. Perjalanan ke sekolah 45 menit. Andi tiba pukul ....', o: [['07.15', '30 + 45 = 75 menit = 1 jam 15 menit. Jadi 06.30 + 45 menit = 07.15.'], ['06.75', 'Menit tidak boleh lebih dari 59. 75 menit harus diubah menjadi 1 jam 15 menit.'], ['07.45', 'Ini hanya menambah 1 jam dan menulis 45.'], ['06.15', 'Waktu tiba harus lebih akhir dari 06.30.']] },
+        { q: 'Umur Kakak 1 windu lebih 2 tahun. Berapa tahun umur Kakak?', o: [['10 tahun', '1 windu = 8 tahun. 8 + 2 = 10.'], ['3 tahun', '1 windu bukan 1 tahun, melainkan 8 tahun.'], ['12 tahun', '1 windu bukan 10 tahun (itu dasawarsa).'], ['16 tahun', '16 tahun = 2 windu.']] }
+      ]
+    }
+  ]
+});
+
+// ===== BAHASA INDONESIA =====
+SUBJ.push({
+  id: 'bin', name: 'Bahasa Indonesia', icon: '📖', bg: '#ffd9d9', col: '#d94848', lang: 'id-ID',
+  blurb: 'Membaca nyaring, tanda tanya & seru, di/ke, paragraf hewan',
+  kisi: ['Pengertian membaca nyaring', 'Kata depan dan awalan di dan ke', 'Penggunaan tanda tanya dan tanda seru', 'Membuat cerita (paragraf) tentang hewan'],
+  levels: [
+    {
+      title: 'Membaca Nyaring & Senyap', sub: 'cara membaca dan memahami isi',
+      intro: `<ul><li><b>Membaca nyaring</b>: membaca dengan suara keras dan jelas agar pendengar memahami isi bacaan. Perhatikan <b>pelafalan</b>, <b>intonasi</b> (naik turun nada), dan <b>volume</b> (cukup keras, tidak berlebihan).</li><li>Titik (.) = berhenti sejenak. Koma (,) = jeda sebentar.</li><li>Yang dinilai: kelancaran, tanda baca, ekspresi, sikap tubuh, percaya diri.</li><li><b>Membaca senyap</b>: membaca dalam hati tanpa suara, untuk memahami isi dan menemukan informasi penting.</li></ul>`,
+      qs: [
+        { q: 'Membaca nyaring adalah ....', o: [['membaca dengan suara keras dan jelas agar pendengar memahami isi bacaan', 'Sesuai pengertian di modul.'], ['membaca dalam hati tanpa suara', 'Itu membaca senyap.'], ['membaca sambil berbisik', 'Bisikan terlalu pelan. Pendengar tidak bisa mendengar.'], ['membaca sambil berteriak sekeras-kerasnya', 'Suara harus cukup keras, tetapi tidak berlebihan.']] },
+        { q: 'Membaca senyap dilakukan dengan cara ....', o: [['membaca dalam hati tanpa bersuara', 'Senyap artinya sunyi, tanpa suara.'], ['menggerakkan bibir dengan keras', 'Membaca senyap tidak mengeluarkan suara dan tidak perlu menggerakkan bibir dengan keras.'], ['membaca dengan suara lantang', 'Suara lantang dipakai saat membaca nyaring.']] },
+        { q: 'Naik turunnya nada suara saat membaca disebut ....', o: [['intonasi', 'Intonasi membuat bacaan lebih menarik dan memberi penekanan.'], ['volume', 'Volume adalah keras atau pelannya suara.'], ['pelafalan', 'Pelafalan adalah kejelasan mengucapkan huruf dan kata.'], ['ekspresi', 'Ekspresi adalah mimik wajah yang sesuai isi bacaan.']] },
+        { q: 'Saat membaca nyaring dan bertemu tanda koma (,), kita sebaiknya ....', o: [['jeda sebentar', 'Koma berarti jeda sebentar.'], ['berhenti lama', 'Berhenti sejenak dilakukan di tanda titik (.).'], ['membaca lebih keras', 'Koma tidak menyuruh kita mengeraskan suara.'], ['mengulang kalimat dari awal', 'Tidak perlu mengulang. Lanjutkan setelah jeda.']] },
+        { q: 'Dina membaca cerita sedih sambil tersenyum lebar. Aspek yang belum tepat adalah ....', o: [['ekspresi', 'Ekspresi wajah harus sesuai isi cerita. Cerita sedih, wajahnya juga ikut sedih.'], ['volume suara', 'Soal tidak menyebut suaranya pelan atau terlalu keras.'], ['kelancaran', 'Soal tidak menyebut Dina terbata-bata.'], ['sikap tubuh', 'Soal tidak menyebut cara Dina berdiri.']] },
+        { q: 'Raka membaca dengan terputus-putus dan terbata-bata. Aspek yang perlu ia latih adalah ....', o: [['kelancaran', 'Kelancaran berarti membaca tanpa terputus-putus.'], ['ekspresi', 'Ekspresi berkaitan dengan mimik wajah.'], ['sikap tubuh', 'Sikap tubuh berkaitan dengan cara berdiri atau duduk.'], ['volume', 'Soal tidak menyebut suaranya pelan.']] },
+        { q: 'Tujuan utama membaca senyap adalah ....', o: [['memahami isi bacaan dan menemukan informasi penting', 'Membaca senyap membuat kita fokus pada isi.'], ['agar suara terdengar oleh seluruh kelas', 'Itu tujuan membaca nyaring.'], ['melatih volume suara', 'Membaca senyap tidak bersuara.'], ['supaya cepat selesai walaupun tidak paham', 'Yang penting adalah memahami isi, bukan cepat selesai.']] },
+        { p: 'Saat istirahat, siswa kelas 3 pergi ke kantin sekolah. Andi membeli roti, Zahra membeli susu, Rafi membeli nasi goreng, sedangkan Aisyah membawa bekal dari rumah.', q: 'Siapa yang membeli susu?', o: [['Zahra', 'Teks: “Zahra membeli susu”.'], ['Andi', 'Andi membeli roti.'], ['Aisyah', 'Aisyah membawa bekal dari rumah.'], ['Rafi', 'Rafi membeli nasi goreng.']] },
+        { p: 'Saat istirahat, siswa kelas 3 pergi ke kantin sekolah. Andi membeli roti, Zahra membeli susu, Rafi membeli nasi goreng, sedangkan Aisyah membawa bekal dari rumah.', q: 'Siapa yang TIDAK membeli makanan atau minuman di kantin?', o: [['Aisyah', 'Aisyah membawa bekal dari rumah, jadi tidak membeli.'], ['Rafi', 'Rafi membeli nasi goreng.'], ['Andi', 'Andi membeli roti.'], ['Zahra', 'Zahra membeli susu.']], t: 'Kata “sedangkan” sering menunjukkan sesuatu yang berbeda dari sebelumnya.' },
+        { q: 'Pertanyaan “Kapan peristiwa itu terjadi?” menanyakan ....', o: [['waktu', 'Kapan selalu menanyakan waktu.'], ['tempat', 'Tempat ditanyakan dengan “di mana”.'], ['tokoh', 'Tokoh ditanyakan dengan “siapa”.'], ['cara', 'Cara ditanyakan dengan “bagaimana”.']] }
+      ]
+    },
+    {
+      title: 'Tanda Tanya (?) & Tanda Seru (!)', sub: 'kata tanya dan kalimat perintah',
+      intro: `<ul><li><b>Tanda tanya (?)</b> untuk kalimat yang menanyakan sesuatu. Biasanya diawali kata tanya:<br>apa (benda/hal), siapa (orang), kapan (waktu), di mana (tempat), bagaimana (keadaan/cara), mengapa (alasan).</li><li><b>Tanda seru (!)</b> untuk kalimat perintah atau seruan, baik keras maupun halus. Contoh: Cucilah tangan sebelum makan!</li></ul>`,
+      qs: [
+        { q: 'Untuk mengakhiri kalimat pertanyaan, kita menggunakan tanda ....', o: [['tanya (?)', 'Kalimat tanya diakhiri tanda tanya.'], ['seru (!)', 'Tanda seru untuk perintah atau seruan.'], ['titik (.)', 'Titik untuk kalimat berita (pernyataan).'], ['koma (,)', 'Koma untuk jeda di tengah kalimat.']] },
+        { q: 'Tanda baca yang dipakai untuk melarang atau menyuruh seseorang adalah ....', o: [['tanda seru (!)', 'Larangan dan perintah memakai tanda seru. Contoh: Jangan berlari di kelas!'], ['tanda tanya (?)', 'Tanda tanya untuk bertanya.'], ['tanda titik (.)', 'Titik untuk kalimat berita.']] },
+        { q: '“di mana rumahmu” seharusnya diakhiri dengan tanda ....', o: [['tanya', 'Ada kata tanya “di mana”, jadi kalimat ini bertanya.'], ['seru', 'Kalimat ini tidak menyuruh atau melarang.'], ['koma', 'Koma tidak dipakai di akhir kalimat.']], t: 'Huruf awal kalimat juga harus kapital: “Di mana rumahmu?”' },
+        { q: '“Bagaimana cara memanen bunga rosela (...)” Tanda baca yang tepat adalah ....', o: [['tanya (?)', 'Diawali kata tanya “bagaimana” untuk menanyakan cara.'], ['titik (.)', 'Kalimat ini bertanya, bukan memberi tahu.'], ['seru (!)', 'Kalimat ini tidak memerintah.']] },
+        { q: '“Tolong matikan lampu di ruang itu (...)” Tanda baca yang tepat adalah ....', o: [['seru (!)', 'Ini kalimat perintah yang halus (ada kata “tolong”). Tetap memakai tanda seru.'], ['tanya (?)', 'Tidak ada yang ditanyakan.'], ['koma (,)', 'Koma tidak dipakai di akhir kalimat.']] },
+        { q: 'Kata tanya untuk menanyakan TEMPAT adalah ....', o: [['di mana', 'Contoh: Di mana kamu membeli kucing itu?'], ['kapan', 'Kapan menanyakan waktu.'], ['siapa', 'Siapa menanyakan orang.'], ['mengapa', 'Mengapa menanyakan alasan.']] },
+        { q: '“.... kamu memelihara kucing itu?” Jawabannya: “Karena aku sayang hewan.” Kata tanya yang tepat adalah ....', o: [['Mengapa', 'Jawabannya diawali “karena”, berarti yang ditanya adalah alasan.'], ['Bagaimana', 'Bagaimana menanyakan keadaan atau cara.'], ['Kapan', 'Jawabannya bukan waktu.'], ['Di mana', 'Jawabannya bukan tempat.']], t: 'Lihat jawabannya dulu, lalu cari kata tanya yang cocok.' },
+        { q: '“.... nama hewan peliharaanmu?” Kata tanya yang tepat sesuai contoh di modul adalah ....', o: [['Siapa', 'Contoh di modul: Siapa nama hewan peliharaanmu?'], ['Kapan', 'Kapan untuk waktu.'], ['Di mana', 'Di mana untuk tempat.'], ['Mengapa', 'Mengapa untuk alasan.']] },
+        { q: 'Kalimat yang tanda bacanya BENAR adalah ....', o: [['Cucilah tangan sebelum makan!', 'Kalimat perintah diakhiri tanda seru.'], ['Apa hewan kesukaanmu!', 'Ada kata tanya “apa”, seharusnya diakhiri tanda tanya.'], ['Kerjakan tugas ini sekarang juga?', 'Ini perintah, seharusnya tanda seru.'], ['Kapan kamu memberi makan kucing.', 'Ada kata tanya “kapan”, seharusnya tanda tanya.']] },
+        { q: 'Kakak bertanya, “Adik sudah makan?” Lalu Ibu berkata, “Adik, makan sekarang!” Apa bedanya?', o: [['Yang pertama bertanya, yang kedua menyuruh', 'Kata-katanya mirip, tetapi tanda baca mengubah maksudnya.'], ['Keduanya sama-sama bertanya', 'Kalimat kedua memakai tanda seru, jadi menyuruh.'], ['Keduanya sama-sama menyuruh', 'Kalimat pertama memakai tanda tanya, jadi bertanya.'], ['Tidak ada bedanya', 'Tanda baca yang berbeda membuat maksud kalimat berbeda.']], t: 'Inilah jawaban pertanyaan penting di modul: salah tanda baca bisa membuat orang salah paham.' }
+      ]
+    },
+    {
+      title: 'Kata Depan & Awalan di / ke', sub: 'kapan dipisah, kapan digabung',
+      intro: `<table style="width:100%;border-collapse:collapse;font-size:15px"><tr><th style="text-align:left;padding:4px">Kata depan (DIPISAH)</th><th style="text-align:left;padding:4px">Awalan (DIGABUNG)</th></tr><tr><td style="padding:4px;vertical-align:top"><b>di</b> + tempat/waktu/arah<br>di rumah, di bawah, di pagi hari<br><b>ke</b> + tujuan/tempat<br>ke pasar, ke sekolah, ke Jakarta</td><td style="padding:4px;vertical-align:top"><b>di-</b> + kata kerja (pasif)<br>dimasak, disiram, dijemur<br><b>ke-</b> membentuk kata benda, urutan, sifat<br>kedua, kekuatan, kehidupan</td></tr></table><p><b>Tes cepat:</b> kalau setelahnya <b>tempat</b>, pisahkan. Kalau setelahnya <b>perbuatan</b>, gabungkan. Pengecualian yang sudah lazim digabung: <b>kepada, keluar, kemari</b>.</p>`,
+      qs: [
+        { q: 'Penulisan kata depan “di” yang benar terdapat pada kalimat ....', o: [['Aku bermain di playground.', 'Playground adalah tempat, jadi “di” dipisah.'], ['Aku bermain diplayground.', 'Di depan tempat harus dipisah.'], ['Aku bermain diplay ground.', 'Kata “di” menempel dan kata playground malah terpisah. Keduanya salah.']] },
+        { q: 'Penulisan kata depan “ke” yang benar terdapat pada kalimat ....', o: [['Tono pergi ke pasar.', 'Pasar adalah tempat tujuan, jadi “ke” dipisah.'], ['Tono pergi kepasar.', 'Ke + tempat harus dipisah.'], ['Tono pergi ke-pasar.', 'Tidak memakai tanda hubung (-).']] },
+        { q: 'Penulisan awalan “ke-” yang benar adalah ....', o: [['Kesatuan Republik Indonesia', 'Kesatuan adalah kata benda, jadi ke- digabung.'], ['Ke-satuan Republik Indonesia', 'Awalan tidak memakai tanda hubung.'], ['Ke satuan Republik Indonesia', 'Kesatuan bukan tempat, jadi tidak dipisah.']] },
+        { q: '“Buku itu disimpan di lemari.” Penulisan di dalam kalimat ini ....', o: [['Benar semua', '“Disimpan” adalah perbuatan → digabung. “Di lemari” adalah tempat → dipisah.'], ['Salah semua', 'Keduanya sudah sesuai aturan.'], ['Hanya “disimpan” yang salah', '“Disimpan” adalah kata kerja, memang harus digabung.'], ['Hanya “di lemari” yang salah', 'Lemari adalah tempat, memang harus dipisah.']] },
+        { q: '“Ibu pergi kerumah nenek.” Kalimat ini ....', o: [['Salah, seharusnya “ke rumah”', 'Rumah adalah tempat tujuan, jadi “ke” dipisah.'], ['Benar', '“Kerumah” menempel, padahal rumah adalah tempat.'], ['Salah, seharusnya “ke-rumah”', 'Tidak memakai tanda hubung.']] },
+        { q: '“Bunga mendapat peringkat kedua di kelasnya.” Kalimat ini ....', o: [['Benar', '“Kedua” menunjukkan urutan → digabung. “Di kelasnya” adalah tempat → dipisah.'], ['Salah, seharusnya “ke dua”', '“Kedua” adalah urutan, bukan tempat, jadi digabung.'], ['Salah, seharusnya “dikelasnya”', 'Kelas adalah tempat, jadi dipisah.']] },
+        { q: '“Buku itu di baca oleh Rani.” Kalimat ini ....', o: [['Salah, seharusnya “dibaca”', '“Dibaca” adalah perbuatan, jadi digabung.'], ['Benar', '“Baca” bukan tempat, jadi tidak boleh dipisah.'], ['Salah, seharusnya “di-baca”', 'Awalan tidak memakai tanda hubung.']] },
+        { q: 'Lengkapi: “Kue itu .... oleh adik.”', o: [['dimakan', 'Kue mengalami perbuatan dimakan → awalan di- digabung.'], ['di makan', 'Makan adalah perbuatan, bukan tempat.'], ['ke makan', '“Ke” untuk tujuan tempat. Makan bukan tempat.']] },
+        { q: 'Kata mana yang HARUS ditulis terpisah?', o: [['ke sekolah', 'Sekolah adalah tempat tujuan.'], ['kekuatan', 'Kekuatan adalah kata benda → digabung.'], ['kepada', 'Kepada adalah pengecualian yang sudah lazim ditulis gabung.'], ['kehidupan', 'Kehidupan adalah kata benda → digabung.']] },
+        { q: 'Kalimat yang SEMUA penulisannya benar adalah ....', o: [['Kakak dijemput Ayah di sekolah.', '“Dijemput” perbuatan → gabung. “Di sekolah” tempat → pisah.'], ['Kakak di jemput Ayah di sekolah.', '“Di jemput” seharusnya digabung.'], ['Kakak dijemput Ayah disekolah.', '“Disekolah” seharusnya dipisah.'], ['Kakak di jemput Ayah disekolah.', 'Keduanya terbalik.']], t: 'Cek setiap “di” satu per satu. Tanyakan: tempat atau perbuatan?' },
+        { q: 'Adik menulis: “Adik di mandikan Ibu, lalu pergi kekamar.” Perbaikan yang tepat adalah ....', o: [['Adik dimandikan Ibu, lalu pergi ke kamar.', '“Dimandikan” perbuatan → gabung. “Ke kamar” tempat → pisah.'], ['Adik dimandikan Ibu, lalu pergi kekamar.', '“Kekamar” masih salah karena kamar adalah tempat.'], ['Adik di mandikan Ibu, lalu pergi ke kamar.', '“Di mandikan” masih salah karena mandi adalah perbuatan.'], ['Adik di-mandikan Ibu, lalu pergi ke-kamar.', 'Tidak memakai tanda hubung.']] }
+      ]
+    },
+    {
+      title: 'Paragraf Cerita Hewan', sub: 'ide pokok dan kalimat penjelas',
+      intro: `<ul><li><b>Kata</b> → susunan huruf (ba-ik = baik). <b>Kalimat</b> → susunan kata. <b>Paragraf</b> → kumpulan kalimat yang saling berhubungan.</li><li>Paragraf punya <b>satu ide pokok</b> (gagasan utama), ditulis di <b>kalimat utama</b>, lalu dijelaskan oleh <b>kalimat penjelas</b>.</li><li>Umumnya terdiri dari 3 sampai 10 kalimat.</li><li>Awali kalimat dengan huruf kapital, akhiri dengan tanda baca.</li></ul>`,
+      qs: [
+        { q: 'Sebuah paragraf biasanya terdiri dari beberapa ....', o: [['kalimat', 'Paragraf adalah gabungan beberapa kalimat.'], ['huruf', 'Kumpulan huruf membentuk kata.'], ['kata', 'Kumpulan kata membentuk kalimat.']] },
+        { q: 'Ide pokok disebut juga ....', o: [['gagasan utama', 'Ide pokok = gagasan utama = pikiran pokok.'], ['kalimat penutup', 'Kalimat penutup ada di akhir. Ide pokok belum tentu di akhir.'], ['kata penghubung', 'Kata penghubung contohnya “dan”, “lalu”, “karena”.']] },
+        { q: 'Urutan satuan bahasa dari yang terkecil adalah ....', o: [['huruf → kata → kalimat → paragraf', 'Setiap satuan disusun dari satuan sebelumnya.'], ['kata → huruf → kalimat → paragraf', 'Kata disusun dari huruf, jadi huruf lebih kecil.'], ['paragraf → kalimat → kata → huruf', 'Ini dari yang terbesar.'], ['huruf → kalimat → kata → paragraf', 'Kalimat disusun dari kata, jadi kata lebih kecil.']] },
+        { p: 'Aku dibelikan celengan berbentuk ayam jago oleh ayah. Setiap hari aku mengisi celengan itu dengan sisa uang jajanku. Semakin hari celenganku semakin berat. Aku suka mengelus-elus celengan itu.', q: 'Kalimat utama (ide pokok) paragraf di atas adalah ....', o: [['Aku dibelikan celengan berbentuk ayam jago oleh ayah.', 'Kalimat lain semuanya menjelaskan tentang celengan ini.'], ['Semakin hari celenganku semakin berat.', 'Ini kalimat penjelas tentang celengan.'], ['Aku suka mengelus-elus celengan itu.', 'Ini kalimat penjelas.'], ['Setiap hari aku mengisi celengan itu dengan sisa uang jajanku.', 'Ini kalimat penjelas.']] },
+        { q: 'Kalimat pokok: “Berbagai jenis hewan hidup dengan damai di sebuah hutan yang hijau.” Kalimat penjelas yang COCOK adalah ....', o: [['Monyet bergelantungan di dahan sambil makan buah.', 'Menjelaskan hewan yang hidup di hutan.'], ['Ayahku membeli mobil baru kemarin.', 'Tidak berhubungan dengan hewan di hutan.'], ['Hari ini aku lupa membawa pensil.', 'Tidak berhubungan dengan ide pokok.'], ['Pasar di dekat rumah sangat ramai.', 'Pasar tidak berhubungan dengan hewan di hutan.']] },
+        { p: 'Kucingku bernama Mimi. Bulunya putih dan lembut. Aku suka bermain bola di lapangan. Mimi suka tidur di dekat jendela.', q: 'Kalimat yang TIDAK cocok dalam paragraf ini adalah ....', o: [['Aku suka bermain bola di lapangan.', 'Semua kalimat lain tentang Mimi. Kalimat ini tentang aku bermain bola.'], ['Bulunya putih dan lembut.', 'Kalimat ini menjelaskan Mimi.'], ['Mimi suka tidur di dekat jendela.', 'Kalimat ini menjelaskan kebiasaan Mimi.'], ['Kucingku bernama Mimi.', 'Ini kalimat utamanya.']], t: 'Semua kalimat dalam paragraf harus membicarakan ide pokok yang sama.' },
+        { q: 'Penulisan kalimat yang BENAR adalah ....', o: [['Gajah adalah hewan yang besar.', 'Huruf kapital di awal dan titik di akhir.'], ['gajah adalah hewan yang besar.', 'Awal kalimat harus huruf kapital.'], ['Gajah adalah hewan yang besar', 'Belum ada tanda titik di akhir.'], ['gajah Adalah hewan yang besar.', 'Huruf kapitalnya salah tempat.']] },
+        { q: 'Susun menjadi paragraf yang runtut:<br>(1) Setelah menetas, anak ayam mencari makan bersama induknya.<br>(2) Induk ayam mengerami telurnya setiap hari.<br>(3) Lama-lama anak ayam tumbuh menjadi ayam dewasa.', o: [['2 – 1 – 3', 'Mengerami telur → menetas → tumbuh dewasa. Urut sesuai waktu.'], ['1 – 2 – 3', 'Anak ayam tidak bisa menetas sebelum telurnya dierami.'], ['3 – 2 – 1', 'Ayam dewasa adalah tahap terakhir.'], ['2 – 3 – 1', 'Anak ayam harus menetas dulu sebelum tumbuh dewasa.']] },
+        { q: 'Ide pokok: “Kegiatan belajar mengajar di kelas.” Kalimat utama yang paling tepat adalah ....', o: [['Guru dan siswa sedang belajar bersama di kelas.', 'Langsung menyebut kegiatan belajar mengajar di kelas.'], ['Kantin sekolah menjual banyak makanan.', 'Tentang kantin, bukan belajar di kelas.'], ['Aku pulang naik sepeda.', 'Tidak berhubungan dengan kelas.'], ['Bel istirahat berbunyi keras.', 'Istirahat bukan kegiatan belajar mengajar.']] }
+      ]
+    }
+  ]
+});
+
+// ===== PANCASILA =====
+const SILA = ['Ketuhanan Yang Maha Esa', 'Kemanusiaan yang Adil dan Beradab', 'Persatuan Indonesia', 'Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan', 'Keadilan Sosial bagi Seluruh Rakyat Indonesia'];
+const SYM = ['Bintang', 'Rantai', 'Pohon beringin', 'Kepala banteng', 'Padi dan kapas'];
+const silaOpts = (n, why) => { // n = correct sila (1-5); why = reasons array indexed by sila
+  const others = [1, 2, 3, 4, 5].filter(x => x !== n).slice(0, 3);
+  return [['Sila ke-' + n, why[n]]].concat(others.map(x => ['Sila ke-' + x, why[x]]));
+};
+const W = { 1: 'Sila ke-1 tentang beribadah dan berdoa kepada Tuhan.', 2: 'Sila ke-2 tentang menolong dan menyayangi sesama manusia.', 3: 'Sila ke-3 tentang persatuan dan menghargai perbedaan suku, bahasa, budaya.', 4: 'Sila ke-4 tentang musyawarah dan menerima hasilnya.', 5: 'Sila ke-5 tentang bersikap adil, menabung, dan tidak berlebihan.' };
+const silaQ = (q, n, ok) => ({ q, o: silaOpts(n, Object.assign({}, W, { [n]: ok })) });
+SUBJ.push({
+  id: 'pan', name: 'Pancasila', icon: '🦅', bg: '#ffe3b3', col: '#c98a00', lang: 'id-ID',
+  blurb: 'Bunyi & simbol sila, makna, pengamalan di sekolah dan rumah',
+  kisi: ['Bunyi dan simbol sila dalam Pancasila', 'Makna isi sila dalam Pancasila', 'Pengamalan sila di sekolah dan di rumah'],
+  levels: [
+    {
+      title: 'Bunyi & Simbol Sila', sub: 'kenali lima simbol di perisai Garuda',
+      intro: `<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">${[1, 2, 3, 4, 5].map(n => `<div class="sym">${F.sym(n, 70)}<span>Sila ${n}: ${SYM[n - 1]}</span></div>`).join('')}</div><ol style="margin-top:10px">${SILA.map(s => `<li>${s}</li>`).join('')}</ol><p>Kelima simbol ada di <b>perisai di dada Garuda Pancasila</b>. Semboyan <b>Bhinneka Tunggal Ika</b> artinya “berbeda-beda tetapi tetap satu”.</p>`,
+      qs: [
+        { q: 'Bunyi sila kelima Pancasila adalah ....', o: [[SILA[4], 'Sila ke-5, simbolnya padi dan kapas.'], [SILA[2], 'Ini sila ke-3.'], [SILA[1], 'Ini sila ke-2.'], [SILA[0], 'Ini sila ke-1.']] },
+        { q: 'Simbol di bawah ini adalah lambang sila yang berbunyi ....', f: () => F.sym(1), o: [[SILA[0], 'Bintang emas dengan dasar hitam adalah lambang sila ke-1.'], [SILA[1], 'Sila ke-2 berlambang rantai.'], [SILA[2], 'Sila ke-3 berlambang pohon beringin.'], [SILA[4], 'Sila ke-5 berlambang padi dan kapas.']] },
+        { q: 'Simbol di bawah ini adalah lambang sila ke ....', f: () => F.sym(3), o: [['3 – Persatuan Indonesia', 'Pohon beringin melambangkan persatuan. Akarnya banyak, rantingnya menyebar ke mana-mana tetapi tetap satu pohon.'], ['1 – Ketuhanan Yang Maha Esa', 'Sila ke-1 berlambang bintang.'], ['4 – Kerakyatan ...', 'Sila ke-4 berlambang kepala banteng.'], ['5 – Keadilan sosial ...', 'Sila ke-5 berlambang padi dan kapas.']] },
+        { q: 'Lambang sila kedua adalah ....', o: [['Rantai', 'Rantai emas dengan dasar merah. Mata rantai yang saling terhubung = manusia saling membutuhkan.'], ['Bintang', 'Bintang adalah lambang sila ke-1.'], ['Padi dan kapas', 'Padi dan kapas adalah lambang sila ke-5.'], ['Kepala banteng', 'Kepala banteng adalah lambang sila ke-4.']] },
+        { q: 'Lambang sila keempat adalah ....', f: () => F.sym(4), o: [['Kepala banteng', 'Kepala banteng hitam putih dengan dasar merah.'], ['Pohon beringin', 'Pohon beringin lambang sila ke-3.'], ['Rantai', 'Rantai lambang sila ke-2.'], ['Bintang', 'Bintang lambang sila ke-1.']] },
+        { q: 'Lambang sila kelima adalah ....', o: [['Padi dan kapas', 'Padi (makanan) dan kapas (pakaian) = semua rakyat cukup sandang dan pangan.'], ['Pohon beringin', 'Pohon beringin lambang sila ke-3.'], ['Bintang', 'Bintang lambang sila ke-1.'], ['Rantai', 'Rantai lambang sila ke-2.']] },
+        { q: 'Pilih simbol untuk sila “Ketuhanan Yang Maha Esa”.', f: () => `<div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">${[3, 5, 2, 1].map((n, i) => `<div class="sym">${F.sym(n, 64)}<span>${'ABCD'[i]}</span></div>`).join('')}</div>`, o: [['Gambar D (bintang)', 'Bintang emas dengan dasar hitam = sila ke-1.'], ['Gambar A (pohon beringin)', 'Beringin = sila ke-3.'], ['Gambar B (padi dan kapas)', 'Padi dan kapas = sila ke-5.'], ['Gambar C (rantai)', 'Rantai = sila ke-2.']] },
+        { q: 'Kelima simbol sila Pancasila terdapat pada ....', o: [['perisai di dada Garuda Pancasila', 'Perisai berbentuk seperti tameng di dada Garuda.'], ['sayap Garuda', 'Bulu sayap melambangkan tanggal 17.'], ['pita yang dicengkeram Garuda', 'Pita bertuliskan Bhinneka Tunggal Ika.'], ['ekor Garuda', 'Bulu ekor melambangkan bulan 8.']] },
+        { q: 'Hari Lahir Pancasila diperingati setiap 1 Juni. Pada tanggal itu gagasan Pancasila disampaikan oleh ....', o: [['Soekarno', 'Soekarno menyampaikannya di sidang BPUPKI tanggal 1 Juni 1945.'], ['Moh. Hatta', 'Moh. Hatta adalah wakil presiden pertama, tetapi bukan yang berpidato 1 Juni 1945.'], ['Soepomo', 'Bukan Soepomo yang menyampaikan gagasan Pancasila pada 1 Juni.'], ['Moh. Yamin', 'Bukan Moh. Yamin yang memberi nama Pancasila pada 1 Juni.']] },
+        { q: 'Semboyan “Bhinneka Tunggal Ika” artinya ....', o: [['berbeda-beda tetapi tetap satu', 'Melambangkan persatuan bangsa Indonesia yang beragam.'], ['bersatu kita teguh', 'Ini semboyan lain, bukan arti Bhinneka Tunggal Ika.'], ['rajin pangkal pandai', 'Ini peribahasa.'], ['merdeka atau mati', 'Ini semboyan perjuangan.']] },
+        { q: 'Bulu Garuda: 17 di setiap sayap, 8 di ekor, 19 di pangkal ekor, 45 di leher. Angka ini melambangkan ....', o: [['tanggal kemerdekaan 17 Agustus 1945', '17 = tanggal, 8 = bulan Agustus, 19 dan 45 = tahun 1945.'], ['tanggal Hari Lahir Pancasila', 'Hari Lahir Pancasila tanggal 1 Juni.'], ['jumlah pulau di Indonesia', 'Tidak ada hubungannya dengan jumlah pulau.'], ['umur Garuda', 'Garuda adalah lambang, bukan burung yang punya umur.']] },
+        { q: 'Bunyi sila keempat yang BENAR adalah ....', o: [[SILA[3], 'Ini bunyi lengkap sila ke-4.'], ['Kerakyatan yang Dipimpin oleh Ketua Kelas', 'Bunyinya “hikmat kebijaksanaan”, bukan ketua kelas.'], ['Kemanusiaan yang Dipimpin oleh Musyawarah', 'Kata “kemanusiaan” ada di sila ke-2.'], ['Persatuan yang Dipimpin oleh Hikmat', 'Kata “persatuan” ada di sila ke-3.']], t: 'Sila ke-4 paling panjang. Hafalkan sepotong-sepotong: Kerakyatan / yang dipimpin oleh / hikmat kebijaksanaan / dalam permusyawaratan / perwakilan.' }
+      ]
+    },
+    {
+      title: 'Makna Isi Sila', sub: 'apa pesan setiap sila',
+      intro: `<ul><li><b>Sila 1</b>: percaya kepada Tuhan, beribadah sesuai agama masing-masing, saling menghormati.</li><li><b>Sila 2</b>: hubungan sesama manusia, saling mengasihi, memperlakukan orang sama derajatnya.</li><li><b>Sila 3</b>: menjaga persatuan dalam keberagaman, dari Sabang sampai Merauke.</li><li><b>Sila 4</b>: musyawarah untuk mufakat, keputusan dijalankan dengan tanggung jawab.</li><li><b>Sila 5</b>: bersikap adil kepada sesama dan bergotong royong.</li></ul><p>Pancasila adalah <b>dasar negara</b>: sumber hukum untuk menjalankan pemerintahan. Diusulkan Soekarno di sidang BPUPKI, disahkan oleh PPKI.</p>`,
+      qs: [
+        silaQ('Sila yang mengandung semangat bermusyawarah untuk menyelesaikan masalah adalah ....', 4, 'Sila ke-4 menuntun kita bermusyawarah untuk mufakat.'),
+        silaQ('Sila yang menunjukkan semangat bersikap adil kepada sesama adalah ....', 5, 'Sila ke-5: Keadilan sosial bagi seluruh rakyat Indonesia.'),
+        silaQ('Sila yang mengatur hubungan antarsesama manusia agar saling mengasihi adalah ....', 2, 'Sila ke-2 mengandung nilai perikemanusiaan.'),
+        silaQ('Indonesia punya banyak suku, budaya, dan bahasa. Sila yang menjaga agar kita tetap bersatu adalah ....', 3, 'Sila ke-3: Persatuan Indonesia.'),
+        silaQ('Setiap orang bebas beribadah sesuai agama dan kepercayaannya. Ini makna sila ....', 1, 'Sila ke-1: Ketuhanan Yang Maha Esa.'),
+        { q: 'Pancasila adalah dasar negara. Dasar negara artinya ....', o: [['sumber hukum untuk menjalankan pemerintahan negara', 'Sesuai pengertian di modul. Setiap negara harus punya dasar negara.'], ['lagu kebangsaan', 'Lagu kebangsaan kita Indonesia Raya.'], ['bendera negara', 'Bendera kita Merah Putih.'], ['ibu kota negara', 'Ibu kota adalah kota pusat pemerintahan, bukan dasar negara.']] },
+        { q: 'Pancasila disahkan menjadi dasar negara oleh ....', o: [['PPKI', 'Setelah Indonesia merdeka, PPKI (Panitia Persiapan Kemerdekaan Indonesia) mengesahkannya.'], ['BPUPKI', 'Di sidang BPUPKI Soekarno mengusulkan Pancasila, tetapi yang mengesahkan adalah PPKI.'], ['Presiden Amerika', 'Pancasila disahkan oleh bangsa Indonesia sendiri.'], ['Kepala sekolah', 'Kepala sekolah tidak mengesahkan dasar negara.']] },
+        { q: 'Dalam musyawarah, kita harus menerima hasil musyawarah dengan ....', o: [['lapang dada', 'Walaupun pendapat kita tidak dipilih, kita menerima hasilnya dengan ikhlas.'], ['marah-marah', 'Marah tidak sesuai dengan semangat musyawarah.'], ['menggerutu', 'Menggerutu berarti belum menerima dengan ikhlas.'], ['menolak kalau pendapatku kalah', 'Hasil musyawarah adalah keputusan bersama, jadi harus dijalankan.']] },
+        { q: 'Gotong royong membuat pekerjaan terasa lebih ....', o: [['ringan', 'Dikerjakan bersama-sama, jadi lebih ringan dan cepat selesai.'], ['berat', 'Justru menjadi lebih ringan karena dibantu banyak orang.'], ['lama', 'Biasanya malah lebih cepat selesai.'], ['membosankan', 'Bersama teman, pekerjaan terasa lebih menyenangkan.']] },
+        { q: 'Mengapa perbedaan suku dan budaya disebut kekayaan bangsa?', o: [['Karena perbedaan bisa menjadi sumber kekuatan untuk bersatu', 'Sesuai makna sila ke-3: perbedaan adalah kekayaan dan sumber kekuatan.'], ['Karena perbedaan membuat kita harus berpisah', 'Sila ke-3 justru mengajak bersatu.'], ['Karena hanya satu suku yang paling baik', 'Semua suku sama derajatnya.'], ['Karena perbedaan harus dihapus', 'Perbedaan dijaga dan dihargai, bukan dihapus.']] }
+      ]
+    },
+    {
+      title: 'Pengamalan di Sekolah & Rumah', sub: 'menebak sila dari perbuatan',
+      intro: `<table style="width:100%;font-size:15px;border-collapse:collapse"><tr><td style="padding:3px;vertical-align:top"><b>Sila 1</b></td><td>Berdoa sebelum belajar, rajin beribadah, menghormati teman berbeda agama.</td></tr><tr><td style="padding:3px;vertical-align:top"><b>Sila 2</b></td><td>Menolong teman/keluarga, menghibur yang sedih, membela teman yang diperlakukan tidak adil.</td></tr><tr><td style="padding:3px;vertical-align:top"><b>Sila 3</b></td><td>Menghargai teman beda suku, memakai pakaian adat saat pawai budaya, membeli produk dalam negeri.</td></tr><tr><td style="padding:3px;vertical-align:top"><b>Sila 4</b></td><td>Musyawarah, menyampaikan pendapat dengan santun, menerima hasil dengan lapang dada.</td></tr><tr><td style="padding:3px;vertical-align:top"><b>Sila 5</b></td><td>Rajin menabung, tidak jajan berlebihan, adil kepada semua teman, mengulang pelajaran.</td></tr></table>`,
+      qs: [
+        silaQ('Rajin menabung merupakan bentuk pengamalan sila ke ....', 5, 'Di modul, rajin menabung dan tidak membeli barang berlebihan adalah pengamalan sila ke-5.'),
+        silaQ('Membantu teman atau keluarga yang membutuhkan pertolongan termasuk mengamalkan sila ke ....', 2, 'Menolong sesama = kemanusiaan (sila ke-2).'),
+        silaQ('Setiap pagi sebelum belajar, Fatimah berdoa dengan tenang. Sikap Fatimah sesuai sila ke ....', 1, 'Berdoa sebelum belajar adalah contoh sila ke-1.'),
+        silaQ('Saat memilih ketua kelas, ada 2 teman yang ingin menjadi ketua. Kelas memilih lewat musyawarah dan pemungutan suara yang adil. Ini sesuai sila ke ....', 4, 'Musyawarah dan menerima hasilnya = sila ke-4.'),
+        silaQ('Saat pawai budaya, Dimas mau memakai pakaian adat dari daerah mana pun. Ini sesuai sila ke ....', 3, 'Menghargai budaya daerah lain = persatuan (sila ke-3).'),
+        silaQ('Mengajak keluarga membeli produk dalam negeri adalah pengamalan sila ke ....', 3, 'Di modul, ini contoh sila ke-3 di rumah: cinta tanah air dan bangsa sendiri.'),
+        silaQ('Empat anak duduk melingkar. Mereka bergantian menyampaikan pendapat dengan santun untuk menentukan tema tugas kelompok. Kegiatan ini sesuai sila ke ....', 4, 'Diskusi untuk mengambil keputusan bersama = musyawarah (sila ke-4).'),
+        { q: 'Jika teman mengajak berbohong, sikap yang benar adalah ....', o: [['menolak dengan cara yang baik', 'Kita tetap jujur tanpa menyakiti hati teman.'], ['mengikutinya', 'Berbohong tetap salah walaupun diajak teman.'], ['menyetujuinya', 'Menyetujui berarti ikut berbohong.'], ['memarahinya', 'Menolak boleh, tetapi tidak perlu marah. Sampaikan dengan baik.']] },
+        { q: 'Menjaga kebersihan sekolah adalah tanggung jawab ....', o: [['semua yang ada di sekolah', 'Siswa, guru, satpam, dan petugas kebersihan semuanya ikut menjaga.'], ['semua siswa saja', 'Siswa memang ikut, tetapi guru dan warga sekolah lain juga bertanggung jawab.'], ['guru saja', 'Bukan hanya guru.'], ['satpam saja', 'Satpam bertugas menjaga keamanan, dan kebersihan adalah tugas bersama.']] },
+        { q: 'Rizki dan Rasya datang ke rumah Wayan. Wayan sedang beribadah, dan agamanya berbeda dengan mereka. Rizki dan Rasya sebaiknya .... Wayan.', o: [['menunggu', 'Menunggu dengan tenang berarti menghormati teman yang beribadah (sila ke-1).'], ['mengganggu', 'Mengganggu orang beribadah tidak menghormati.'], ['mengikuti', 'Tidak perlu ikut beribadah agama lain. Cukup menghormati.'], ['mengejek', 'Mengejek menyakiti hati dan melanggar sila ke-1.']] },
+        { q: 'Temanmu tidak membawa snack saat istirahat. Apa yang sebaiknya kamu lakukan?', o: [['Berbagi snack dengan teman', 'Menolong teman yang membutuhkan = sila ke-2.'], ['Menertawakannya', 'Menertawakan membuat teman sedih.'], ['Makan sendiri sambil pamer', 'Ini tidak peduli kepada teman.'], ['Melapor agar ia dihukum', 'Lupa membawa snack bukan kesalahan yang perlu dihukum.']] },
+        { q: 'Mana yang BUKAN contoh pengamalan Pancasila yang baik di sekolah?', o: [['Hanya mau bermain dengan teman yang satu suku', 'Ini melanggar sila ke-3. Kita bermain dengan semua teman tanpa memandang perbedaan.'], ['Berdoa sebelum pelajaran', 'Ini contoh baik sila ke-1.'], ['Membantu teman yang kesulitan belajar', 'Ini contoh baik sila ke-2.'], ['Tidak jajan berlebihan', 'Ini contoh baik sila ke-5.']], t: 'Perhatikan kata BUKAN. Cari yang perbuatannya tidak baik.' }
+      ]
+    }
+  ]
+});
+
+// ===== ENGLISH =====
+SUBJ.push({
+  id: 'eng', name: 'English', icon: '🐘', bg: '#d7ecff', col: '#1f6fd1', lang: 'en-US',
+  blurb: 'Introduce myself, my favorite animal, habitat, can & can’t',
+  kisi: ['Introducing myself in English (greeting, name, topic)', 'Talking about a favorite animal or pet: name, body, color, habitat, food', 'Abilities with “can” and “can’t”'],
+  extra: () => speechBuilder(),
+  levels: [
+    {
+      title: 'Introduce Myself & Animal Words', sub: 'greeting, name, body parts',
+      intro: `<ul><li><b>Greeting</b>: Good morning / Good afternoon, everyone!</li><li><b>Name</b>: My name is ...</li><li><b>Topic</b>: Today, I'm going to tell you about my favorite animal.</li><li><b>Closing</b>: That's all about my favorite animal. Thank you!</li></ul><p><b>Body words</b>: four legs, two legs, wings, a tail, long ears, a long neck, a long trunk, fins, fur, feathers, scales, a shell.</p>`,
+      qs: [
+        { q: '“Good morning, everyone!” is a ....', o: [['greeting (salam pembuka)', 'We say it at the start to greet the class.'], ['name', 'A name sounds like “My name is ...”.'], ['closing', 'A closing is “Thank you!” at the end.'], ['food', 'This is not about food.']] },
+        { q: 'Which sentence is correct for telling your name?', o: [['My name is Rafi.', 'Correct pattern: My name is + name.'], ['My name are Rafi.', 'Use “is” for one name, not “are”.'], ['I name is Rafi.', 'Use “My name”, not “I name”.'], ['Name my is Rafi.', 'The word order is mixed up.']] },
+        { q: 'Which sentence introduces the topic?', o: [['Today, I’m going to tell you about my favorite animal.', 'This tells the class what you will talk about.'], ['Thank you!', 'This is the closing.'], ['It eats grass.', 'This is about food, in the middle of the speech.'], ['It can fly.', 'This is about ability.']] },
+        { q: 'How do you END your speech?', o: [['That’s all about my favorite animal. Thank you!', 'This is the closing in the worksheet.'], ['Good morning, everyone!', 'This is a greeting for the start.'], ['My name is Sara.', 'This is for the start.'], ['It lives in the forest.', 'This is about habitat.']] },
+        { q: 'An elephant has a long ....', f: '<span style="font-size:64px">🐘</span>', o: [['trunk', 'An elephant uses its long trunk (belalai) to eat and drink.'], ['fins', 'Fins are for fish.'], ['wings', 'Wings are for birds.'], ['shell', 'A shell is for turtles and snails.']] },
+        { q: 'Fish use their .... to swim.', f: '<span style="font-size:64px">🐟</span>', o: [['fins', 'Fins (sirip) help fish swim.'], ['feathers', 'Feathers are for birds.'], ['legs', 'Fish have no legs.'], ['fur', 'Fur is for cats and other mammals.']] },
+        { q: 'Birds are covered with ....', f: '<span style="font-size:64px">🦜</span>', o: [['feathers', 'Feathers (bulu burung) cover birds.'], ['fur', 'Fur (bulu) is for cats and rabbits.'], ['scales', 'Scales (sisik) are for fish and snakes.'], ['a shell', 'A shell is for turtles.']] },
+        { q: 'A turtle has a hard ....', f: '<span style="font-size:64px">🐢</span>', o: [['shell', 'A shell (tempurung) protects the turtle.'], ['trunk', 'A trunk is for elephants.'], ['wings', 'Turtles have no wings.'], ['fur', 'Turtles have no fur.']] },
+        { q: 'An elephant is big. A mouse is ....', o: [['small', 'Small is the opposite of big.'], ['big', 'A mouse is not big.'], ['long', 'Long is about length, not size.'], ['tall', 'A mouse is not tall.']] },
+        { q: 'What color is a penguin?', f: '<span style="font-size:64px">🐧</span>', o: [['black and white', 'Penguins are black and white.'], ['green', 'Penguins are not green.'], ['pink', 'Penguins are not pink.'], ['orange and blue', 'Penguins are black and white.']] },
+        { q: 'Put the speech in the right order.', o: [['Greeting → Name → Topic → Animal facts → Closing', 'Start polite, say who you are, tell the topic, give facts, then say thank you.'], ['Name → Closing → Greeting → Topic → Animal facts', 'You must greet first and close last.'], ['Animal facts → Greeting → Name → Closing → Topic', 'The topic must come before the facts.'], ['Closing → Topic → Animal facts → Name → Greeting', 'This is backwards.']] }
+      ]
+    },
+    {
+      title: 'Habitat & Food', sub: 'where animals live and what they eat',
+      intro: `<p><b>Habitat</b> = the natural place where an animal lives. It gives food, water, shelter and space.</p><ul><li>🌳 <b>Forest</b>: monkeys (strong arms to climb), tigers (stripes to hide).</li><li>🏜️ <b>Desert</b>: camels (hump stores fat, body saves water).</li><li>🌊 <b>Ocean</b>: salt water. Fish (fins to swim), whales (fat to keep warm).</li><li>🧊 <b>Ice and snow</b>: very cold. Penguins.</li><li>🏠 <b>At home</b>: pets like cats.</li></ul>`,
+      qs: [
+        { q: 'What is a habitat?', o: [['The natural place where an animal lives', 'A habitat gives food, water, shelter and space.'], ['The food an animal eats', 'That is food, not habitat.'], ['The color of an animal', 'Color is not habitat.'], ['What an animal can do', 'That is ability.']] },
+        { q: 'A camel lives in the ....', f: '<span style="font-size:64px">🐪</span>', o: [['desert', 'Deserts are hot and dry. Camels can live there.'], ['ocean', 'Camels cannot live in salt water.'], ['ice and snow', 'Camels live in hot places, not icy places.'], ['sky', 'Camels cannot fly.']] },
+        { q: 'A camel’s hump stores ....', o: [['fat', 'The hump stores fat. This helps the camel live a long time without food.'], ['water', 'Many people think so, but the modul says the hump stores fat. The camel’s body saves water in other ways.'], ['milk', 'The hump does not store milk.'], ['sand', 'The hump does not store sand.']] },
+        { q: 'Penguins live in the ....', o: [['ice and snow', 'Penguins live in very cold places.'], ['desert', 'Deserts are too hot.'], ['forest', 'Penguins do not live in forests.'], ['house', 'Penguins are wild animals, not pets.']] },
+        { q: 'Monkeys have strong arms to ....', o: [['climb trees', 'Strong arms help monkeys climb in the forest.'], ['swim in the ocean', 'Monkeys live in forests, not oceans.'], ['dig in the sand', 'That is not why monkeys have strong arms.'], ['fly', 'Monkeys cannot fly.']] },
+        { q: 'Tigers have stripes to help them ....', o: [['hide among the trees', 'Stripes look like shadows of trees, so tigers are hard to see.'], ['swim faster', 'Stripes do not help swimming.'], ['keep warm', 'Fat keeps whales warm, not stripes.'], ['fly', 'Tigers cannot fly.']] },
+        { q: 'Whales have a layer of fat to ....', o: [['keep warm', 'The ocean is cold. Fat keeps whales warm.'], ['fly', 'Whales cannot fly.'], ['climb trees', 'Whales live in the ocean.'], ['walk', 'Whales have no legs.']] },
+        { q: 'Ocean water is ....', o: [['salt water', 'The modul says the ocean is filled with salt water.'], ['sweet water', 'Ocean water is salty, not sweet.'], ['hot water', 'Ocean water is not hot.'], ['milk', 'Ocean water is not milk.']] },
+        { q: 'What does a cat eat?', f: '<span style="font-size:64px">🐈</span>', o: [['Fish and meat', 'Cats are meat-eaters (karnivora). They need fish or meat.'], ['Grass and leaves', 'Goats and cows eat grass. Cats do not.'], ['Only seeds', 'Birds eat seeds.'], ['Bananas', 'Monkeys like bananas.']] },
+        { q: 'Choose the right word: “It lives .... the forest.”', o: [['in', 'We say “in the forest”, “in the ocean”, “in the desert”.'], ['on', 'We do not say “on the forest”.'], ['at', 'We use “at” with home: “at home”.'], ['to', '“To” is for going somewhere.']] },
+        { q: 'A pet cat lives ....', o: [['at home', 'Pets live with us at home.'], ['in the ocean', 'Cats do not live in the ocean.'], ['in the desert', 'Pet cats do not live in the desert.'], ['in the ice and snow', 'Cats do not live in icy places.']] }
+      ]
+    },
+    {
+      title: 'Can & Can’t', sub: 'what animals can and cannot do',
+      intro: `<ul><li><b>Positive</b>: Animal + can + verb. → Birds can fly.</li><li><b>Negative</b>: Animal + can’t + verb. → Penguins can’t fly.</li><li><b>Question</b>: Can + animal + verb? → Can ducks swim?</li><li><b>Short answer</b>: Yes, they can. / No, they can’t.</li></ul><p>After can/can’t, the verb stays simple: <b>can swim</b>, not “can swims”.</p>`,
+      qs: [
+        { q: 'Birds .... fly.', f: '<span style="font-size:56px">🐦</span>', o: [['can', 'Birds have wings, so they can fly.'], ['can’t', 'Most birds can fly.'], ['cans', 'There is no word “cans” for ability.'], ['is', '“Birds is fly” is not correct.']] },
+        { q: 'Penguins .... fly.', f: '<span style="font-size:56px">🐧</span>', o: [['can’t', 'Penguins are birds, but they can’t fly. They can swim.'], ['can', 'Penguins have wings, but they cannot fly.'], ['are', '“Penguins are fly” is not correct.'], ['do', '“Penguins do fly” is not true.']] },
+        { q: 'Fish .... walk.', o: [['can’t', 'Fish have no legs, so they can’t walk.'], ['can', 'Fish have fins, not legs.'], ['is', 'Grammar is wrong.'], ['cans', 'There is no word “cans” for ability.']] },
+        { q: 'Which question is correct?', o: [['Can ducks swim?', 'Pattern: Can + animal + verb?'], ['Ducks can swim?', 'This is a statement order. Put “Can” first for a question.'], ['Can swim ducks?', 'The animal must come before the verb.'], ['Ducks swim can?', 'The order is mixed up.']] },
+        { q: '“Can penguins fly?” The correct answer is ....', o: [['No, they can’t.', 'Penguins can’t fly.'], ['Yes, they can.', 'Penguins can’t fly.'], ['No, they can.', '“No” must go with “can’t”.'], ['Yes, they can’t.', '“Yes” must go with “can”.']] },
+        { q: '“Can monkeys climb?” The correct answer is ....', o: [['Yes, they can.', 'Monkeys have strong arms to climb trees.'], ['No, they can’t.', 'Monkeys are good climbers.'], ['Yes, it can’t.', '“Yes” goes with “can”.'], ['No, they can.', '“No” goes with “can’t”.']] },
+        { q: 'Which sentence is TRUE?', o: [['Elephants can’t fly.', 'Elephants have no wings.'], ['Fish can walk.', 'Fish can’t walk.'], ['Penguins can fly.', 'Penguins can’t fly.'], ['Ducks can talk.', 'The modul example: Ducks can’t talk.']] },
+        { q: 'Which sentence is correct grammar?', o: [['It can swim.', 'After “can”, the verb stays simple.'], ['It can swims.', 'Do not add -s after “can”.'], ['It cans swim.', '“Can” never gets -s.'], ['It can to swim.', 'Do not put “to” after “can”.']] },
+        { q: 'Which sentence is correct?', o: [['It has four legs.', 'With “It”, we use “has”.'], ['It have four legs.', 'With “It”, use “has”, not “have”.'], ['It has four leg.', 'Four is more than one, so “legs”.'], ['It four legs has.', 'The order is mixed up.']] },
+        { q: 'Choose the BEST description of a fish.', f: '<span style="font-size:56px">🐠</span>', o: [['It lives in the ocean. It can swim. It can’t walk.', 'All three facts are true and the grammar is correct.'], ['It lives in the desert. It can swim. It can walk.', 'Fish don’t live in the desert, and they can’t walk.'], ['It live in the ocean. It can swims.', 'Grammar mistakes: “lives” and “can swim”.'], ['It lives in the ocean. It can fly. It can’t swim.', 'Fish can swim and can’t fly.']] }
+      ]
+    }
+  ]
+});
+
+// ===== IPAS =====
+const MT = { s: 'Metamorfosis sempurna', ts: 'Metamorfosis tidak sempurna', t: 'Tanpa metamorfosis' };
+const mtQ = (animal, emoji, right, why, wrong) => ({
+  q: `${emoji} <b>${animal}</b> mengalami ....`,
+  o: [[MT[right], why]].concat(Object.keys(MT).filter(k => k !== right).map(k => [MT[k], wrong[k]]))
+});
+SUBJ.push({
+  id: 'ipas', name: 'IPAS', icon: '🦋', bg: '#dff5e1', col: '#2f7d4f', lang: 'id-ID',
+  blurb: 'Siklus hidup hewan untuk presentasi Pop Up',
+  kisi: ['Praktik presentasi Pop Up siklus hidup hewan (individu)', 'Membawa hasil karya Pop Up siklus hewan', 'Menguasai materi siklus hewan: tahapan urut dan ciri tiap tahap', 'Menjawab pertanyaan dengan percaya diri'],
+  levels: [
+    {
+      title: 'Siklus Hidup & Metamorfosis', sub: 'istilah dan tahapan',
+      intro: `<p><b>Siklus hidup</b> = seluruh tahap perubahan makhluk hidup selama hidupnya. <b>Metamorfosis</b> = perubahan bentuk tubuh yang sangat berbeda sejak menetas sampai dewasa.</p><p><b>Metamorfosis sempurna</b> (4 tahap): telur → larva → pupa (kepompong) → dewasa (imago).</p><div class="fig">${CYC.kupu()}</div><p><b>Metamorfosis tidak sempurna</b> (3 tahap): telur → nimfa → dewasa. Nimfa mirip induknya, tetapi sayapnya belum terbentuk.</p><div class="fig">${CYC.belalang()}</div><p><b>Tanpa metamorfosis</b>: bentuk anak sudah mirip induk, hanya bertambah besar.</p><div class="fig">${CYC.ayam()}</div>`,
+      qs: [
+        { q: 'Siklus hidup adalah ....', o: [['seluruh tahap perubahan yang dialami makhluk hidup selama hidupnya', 'Sesuai pengertian di modul.'], ['tempat tinggal hewan', 'Itu habitat.'], ['makanan hewan sehari-hari', 'Makanan tidak sama dengan siklus hidup.'], ['cara hewan bergerak', 'Cara bergerak bukan siklus hidup.']] },
+        { q: 'Perubahan bentuk tubuh yang sangat berbeda sejak menetas sampai dewasa disebut ....', o: [['metamorfosis', 'Meta = berubah, morfosis = bentuk.'], ['fotosintesis', 'Fotosintesis adalah cara tumbuhan membuat makanan.'], ['adaptasi', 'Adaptasi adalah penyesuaian diri dengan lingkungan.'], ['habitat', 'Habitat adalah tempat tinggal.']] },
+        { q: 'Urutan tahap metamorfosis SEMPURNA adalah ....', f: () => CYC.kupu(), o: [['telur → larva → pupa → dewasa', 'Ada 4 tahap, dan pupa (kepompong) ada sebelum dewasa.'], ['telur → nimfa → dewasa', 'Ini metamorfosis TIDAK sempurna.'], ['telur → pupa → larva → dewasa', 'Larva dan pupa tertukar. Ulat dulu, baru kepompong.'], ['larva → telur → pupa → dewasa', 'Siklus selalu dimulai dari telur.']] },
+        { q: 'Kepompong disebut juga ....', o: [['pupa', 'Kepompong = pupa.'], ['larva', 'Larva adalah ulat.'], ['nimfa', 'Nimfa ada pada metamorfosis tidak sempurna.'], ['imago', 'Imago adalah hewan dewasa.']] },
+        { q: 'Ulat adalah tahap .... pada kupu-kupu.', o: [['larva', 'Ulat = larva.'], ['pupa', 'Pupa adalah kepompong.'], ['imago', 'Imago adalah kupu-kupu dewasa.'], ['telur', 'Ulat menetas dari telur.']] },
+        { q: 'Kupu-kupu dewasa disebut juga ....', o: [['imago', 'Imago = serangga dewasa.'], ['nimfa', 'Kupu-kupu tidak punya tahap nimfa.'], ['larva', 'Larva adalah ulat.'], ['berudu', 'Berudu adalah anak katak.']] },
+        { q: 'Urutan tahap metamorfosis TIDAK sempurna adalah ....', f: () => CYC.belalang(), o: [['telur → nimfa → dewasa', 'Hanya 3 tahap, tanpa kepompong.'], ['telur → larva → pupa → dewasa', 'Ini metamorfosis sempurna.'], ['telur → dewasa → nimfa', 'Nimfa adalah hewan muda, jadi sebelum dewasa.'], ['nimfa → telur → dewasa', 'Siklus dimulai dari telur.']] },
+        { q: 'Nimfa adalah ....', o: [['hewan muda yang mirip induknya, tetapi sayapnya belum terbentuk', 'Contohnya nimfa belalang dan kecoa.'], ['kepompong yang tidak bergerak', 'Itu pupa.'], ['telur yang belum menetas', 'Nimfa sudah menetas.'], ['ulat yang makan daun', 'Itu larva kupu-kupu.']] },
+        { q: 'Hewan yang tidak mengalami perubahan bentuk drastis, hanya bertambah besar, mengalami ....', o: [['tanpa metamorfosis', 'Contoh: ayam, kucing, kambing, kuda.'], ['metamorfosis sempurna', 'Metamorfosis sempurna mengalami perubahan bentuk besar.'], ['metamorfosis tidak sempurna', 'Nimfa masih berbeda dari induknya: sayapnya belum terbentuk.']] },
+        { q: 'Berudu adalah anak dari ....', f: () => CYC.katak(), o: [['katak', 'Telur katak menetas menjadi berudu, lalu tumbuh menjadi katak.'], ['ikan', 'Berudu mirip ikan kecil, tetapi tumbuh kaki dan menjadi katak.'], ['kupu-kupu', 'Anak kupu-kupu adalah ulat.'], ['nyamuk', 'Anak nyamuk disebut jentik.']] }
+      ]
+    },
+    {
+      title: 'Kelompokkan Hewannya', sub: 'sempurna, tidak sempurna, atau tanpa?',
+      intro: `<table style="width:100%;font-size:15px;border-collapse:collapse"><tr><td style="padding:4px;vertical-align:top"><b>Sempurna</b></td><td>kupu-kupu, nyamuk, lalat, semut</td></tr><tr><td style="padding:4px;vertical-align:top"><b>Tidak sempurna</b></td><td>kecoa, belalang, capung, jangkrik</td></tr><tr><td style="padding:4px;vertical-align:top"><b>Tanpa</b></td><td>ayam, kucing, kambing, kuda, buaya, unta</td></tr></table><div class="fig">${CYC.nyamuk()}</div><div class="tip">🐜 <b>Hati-hati soal semut!</b> Semut punya tahap larva dan pupa (kepompong), jadi semut mengalami metamorfosis <b>sempurna</b>. Kalau di catatan semut juga tertulis di kelompok “tidak sempurna”, itu keliru.</div><p><b>Kunci cepat:</b> ada kepompong/pupa? → sempurna. Ada nimfa tanpa kepompong? → tidak sempurna. Anak sudah mirip induk? → tanpa metamorfosis.</p>`,
+      qs: [
+        mtQ('Kupu-kupu', '🦋', 's', 'Ada tahap ulat dan kepompong.', { ts: 'Kupu-kupu punya kepompong, jadi bukan tidak sempurna.', t: 'Ulat sangat berbeda dari kupu-kupu, jadi pasti ada metamorfosis.' }),
+        mtQ('Belalang', '🦗', 'ts', 'Telur → nimfa → belalang dewasa. Tidak ada kepompong.', { s: 'Belalang tidak punya tahap kepompong.', t: 'Nimfa belalang belum punya sayap sempurna, jadi tetap ada perubahan.' }),
+        mtQ('Ayam', '🐔', 't', 'Anak ayam sudah mirip induknya, hanya bertambah besar.', { s: 'Ayam tidak punya tahap larva dan kepompong.', ts: 'Ayam tidak punya tahap nimfa.' }),
+        mtQ('Nyamuk', '🦟', 's', 'Telur → jentik (larva) → pupa → nyamuk.', { ts: 'Nyamuk punya tahap pupa, jadi sempurna.', t: 'Jentik sangat berbeda dari nyamuk dewasa.' }),
+        mtQ('Kecoa', '🪳', 'ts', 'Telur → nimfa → kecoa dewasa.', { s: 'Kecoa tidak punya kepompong.', t: 'Nimfa kecoa belum bersayap, jadi tetap ada perubahan.' }),
+        Object.assign(mtQ('Semut', '🐜', 's', 'Semut punya tahap telur → larva → pupa → semut dewasa. Jadi metamorfosis sempurna.', { ts: 'Semut punya tahap pupa (kepompong). Metamorfosis tidak sempurna tidak punya kepompong. Kalau ada catatan yang memasukkan semut ke kelompok ini, itu keliru.', t: 'Larva semut sangat berbeda bentuknya dari semut dewasa.' }), { t: 'Semut kadang tertulis di dua kelompok. Pegang kuncinya: ada pupa → sempurna.' }),
+        mtQ('Kucing', '🐈', 't', 'Anak kucing sudah mirip induknya.', { s: 'Kucing tidak punya tahap larva dan kepompong.', ts: 'Kucing tidak punya tahap nimfa.' }),
+        mtQ('Capung', '', 'ts', 'Telur → nimfa → capung dewasa.', { s: 'Capung tidak punya kepompong.', t: 'Nimfa capung berbeda dari capung dewasa.' }),
+        { q: 'Kelompok mana yang SEMUA anggotanya mengalami metamorfosis sempurna?', o: [['kupu-kupu, nyamuk, lalat', 'Ketiganya punya tahap larva dan pupa.'], ['kupu-kupu, belalang, ayam', 'Belalang tidak sempurna, ayam tanpa metamorfosis.'], ['kecoa, jangkrik, capung', 'Ketiganya metamorfosis tidak sempurna.'], ['kucing, kambing, kuda', 'Ketiganya tanpa metamorfosis.']] },
+        { q: 'Hewan mana yang punya tahap PUPA (kepompong)?', o: [['Lalat', 'Lalat mengalami metamorfosis sempurna, jadi punya pupa.'], ['Jangkrik', 'Jangkrik metamorfosis tidak sempurna, tanpa pupa.'], ['Kambing', 'Kambing tanpa metamorfosis.'], ['Capung', 'Capung metamorfosis tidak sempurna, tanpa pupa.']] },
+        { q: 'Kelompok mana yang SEMUA anggotanya tanpa metamorfosis?', o: [['buaya, unta, kuda', 'Anak-anaknya sudah mirip induknya.'], ['buaya, nyamuk, kuda', 'Nyamuk mengalami metamorfosis sempurna.'], ['unta, belalang, kambing', 'Belalang metamorfosis tidak sempurna.'], ['ayam, semut, kucing', 'Semut metamorfosis sempurna.']] }
+      ]
+    },
+    {
+      title: 'Berpikir & Presentasi Pop Up', sub: 'alasan, cari kesalahan, presentasi',
+      intro: `<p><b>Rubrik presentasi IPAS:</b></p><ol><li>Menyiapkan dan menunjukkan karya Pop Up dengan lengkap, rapi, dan mandiri.</li><li>Menyebutkan <b>semua tahapan siklus secara urut dan benar</b>.</li><li>Menjelaskan <b>ciri-ciri setiap tahapan</b>.</li><li>Berbicara lancar, suara jelas, berani, dan menjawab pertanyaan dengan sopan.</li></ol><p><b>Ciri tahapan kupu-kupu:</b> 🥚 telur kecil di daun → 🐛 ulat makan banyak daun dan tumbuh besar → kepompong diam, tubuh berubah di dalamnya → 🦋 kupu-kupu bersayap, bertelur lagi.</p>`,
+      qs: [
+        { q: 'Mengapa bentuk ulat sangat berbeda dengan kupu-kupu, padahal hewannya sama?', o: [['Karena kupu-kupu mengalami metamorfosis sempurna; di dalam kepompong tubuhnya berubah total', 'Inilah jawaban pertanyaan penting di modul.'], ['Karena ulat dan kupu-kupu adalah hewan yang berbeda', 'Ulat adalah tahap larva dari kupu-kupu itu sendiri.'], ['Karena ulat makan daun yang berwarna', 'Makanan tidak mengubah ulat menjadi bersayap.'], ['Karena kupu-kupu dewasa berubah menjadi ulat lagi', 'Kupu-kupu bertelur, lalu telurnya yang menetas menjadi ulat.']] },
+        { q: 'Pop Up temanmu bertuliskan: telur → kepompong → ulat → kupu-kupu. Apa yang salah?', o: [['Ulat dan kepompong tertukar', 'Yang benar: telur → ulat → kepompong → kupu-kupu.'], ['Telur seharusnya di akhir', 'Siklus dimulai dari telur.'], ['Tidak ada yang salah', 'Kepompong terbentuk dari ulat, jadi ulat harus lebih dulu.'], ['Kupu-kupu seharusnya di awal', 'Boleh mulai dari mana saja dalam lingkaran, tetapi urutan ulat dan kepompong tetap salah.']] },
+        { q: 'Pada tahap apa ulat paling banyak makan?', o: [['Larva (ulat)', 'Ulat makan banyak daun supaya tumbuh besar sebelum menjadi kepompong.'], ['Pupa (kepompong)', 'Di dalam kepompong hewan diam dan tidak makan.'], ['Telur', 'Telur belum bisa makan.'], ['Semua tahap sama banyak', 'Tahap ulat adalah tahap makan.']] },
+        { q: 'Apa ciri tahap pupa (kepompong)?', o: [['Diam, terbungkus, dan tubuhnya sedang berubah di dalam', 'Dari luar terlihat diam, tetapi di dalam terjadi perubahan besar.'], ['Terbang mencari bunga', 'Itu kupu-kupu dewasa.'], ['Makan daun sebanyak-banyaknya', 'Itu ulat.'], ['Berenang di air', 'Kepompong kupu-kupu tidak berenang.']] },
+        { q: 'Apa beda nimfa belalang dengan belalang dewasa?', o: [['Nimfa belum memiliki sayap yang sempurna', 'Bentuknya sudah mirip induk, tetapi sayapnya belum terbentuk.'], ['Nimfa hidup di dalam kepompong', 'Belalang tidak punya kepompong.'], ['Nimfa adalah hewan yang berbeda dari belalang', 'Nimfa adalah belalang muda.'], ['Nimfa tidak punya kaki', 'Nimfa sudah punya kaki seperti induknya.']] },
+        { q: 'Mengapa ayam termasuk hewan tanpa metamorfosis, padahal ayam juga bertelur?', o: [['Karena anak ayam yang menetas sudah mirip induknya, hanya bertambah besar', 'Yang menentukan adalah perubahan bentuk tubuh, bukan bertelur atau tidak.'], ['Karena ayam tidak bertelur', 'Ayam bertelur.'], ['Karena semua hewan bertelur mengalami metamorfosis', 'Tidak. Ayam dan buaya bertelur tetapi tanpa metamorfosis.'], ['Karena anak ayam punya kepompong', 'Anak ayam tidak punya kepompong.']], t: 'Bertelur tidak berarti bermetamorfosis. Lihat apakah bentuknya berubah drastis.' },
+        { q: 'Kenapa disebut SIKLUS (berputar), bukan garis lurus?', o: [['Karena hewan dewasa bertelur lagi, sehingga tahapannya berulang', 'Kupu-kupu dewasa bertelur → telur menetas → ulat lagi.'], ['Karena hewan berputar-putar saat terbang', 'Siklus tidak berarti hewan berputar.'], ['Karena gambarnya harus bulat', 'Bentuk gambar bukan alasannya.'], ['Karena hewan tidak pernah tumbuh', 'Hewan tumbuh di setiap tahap.']] },
+        { q: 'Menurut rubrik, nilai Sangat Baik untuk tahapan siklus adalah jika siswa ....', o: [['menyebutkan semua tahapan secara urut dan benar', 'Ini kriteria SB (86–100) di rubrik IPAS.'], ['menyebutkan sebagian tahapan', 'Ini kriteria C.'], ['menyebutkan semua tahapan tetapi sedikit tertukar', 'Ini kriteria B.'], ['membaca dari kertas tanpa melihat teman', 'Rubrik menilai urutan dan kebenaran tahapan.']] },
+        { q: 'Saat presentasi, teman bertanya hal yang kamu tahu jawabannya. Sikap terbaik adalah ....', o: [['menjawab dengan sopan, suara jelas, dan percaya diri', 'Sesuai rubrik: berani dan menjawab dengan sopan dan benar.'], ['diam saja karena malu', 'Diam membuat nilaimu kurang di bagian menjawab pertanyaan.'], ['menjawab sambil marah', 'Jawaban harus sopan.'], ['menyuruh teman lain yang menjawab', 'Presentasi dilakukan secara individu.']] },
+        { q: 'Urutan presentasi Pop Up yang paling baik adalah ....', o: [['Salam → tunjukkan Pop Up → sebut nama hewan dan jenis metamorfosis → jelaskan tiap tahap dengan cirinya → jawab pertanyaan → penutup', 'Runtut dari pembuka, isi, sampai penutup.'], ['Jawab pertanyaan → salam → penutup → jelaskan tahap', 'Pertanyaan dijawab setelah kamu menjelaskan.'], ['Penutup → salam → tunjukkan Pop Up', 'Penutup ada di akhir.'], ['Langsung jelaskan tahap tanpa salam dan tanpa menunjukkan karya', 'Rubrik menilai juga cara menyiapkan dan menunjukkan karya.']] }
+      ]
+    }
+  ]
+});
+
+// ===== ART =====
+SUBJ.push({
+  id: 'art', name: 'Art', icon: '🎨', bg: '#f3e0ff', col: '#8e44ad', lang: 'id-ID',
+  blurb: 'Membuat dan mempresentasikan Pop Up siklus hidup hewan',
+  kisi: ['Praktik presentasi karya Pop Up (individu)', 'Membawa hasil karya Pop Up siklus hewan', 'Menjelaskan proses dan cara membuat Pop Up'],
+  levels: [
+    {
+      title: 'Alat & Bahan', sub: 'apa yang dipakai dan untuk apa',
+      intro: `<p><b>Alat dan bahan Pop Up</b> (dari modul):</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px">${[['✂️', 'Gunting'], ['🖍️', 'Spidol/crayon/pensil warna'], ['📄', 'Kertas karton'], ['✏️', 'Pensil'], ['🧴', 'Lem'], ['📏', 'Penggaris']].map(x => `<div class="cyc"><div class="st" style="width:100%"><span class="e">${x[0]}</span>${x[1]}</div></div>`).join('')}</div>`,
+      qs: [
+        { q: 'Mana yang TIDAK termasuk alat dan bahan membuat Pop Up di modul?', o: [['Setrika', 'Setrika tidak dipakai. Daftarnya: gunting, pewarna, karton, pensil, lem, penggaris.'], ['Gunting', 'Gunting ada di daftar, untuk memotong pola.'], ['Lem', 'Lem ada di daftar, untuk menempel.'], ['Kertas karton', 'Karton ada di daftar, sebagai dasar Pop Up.']] },
+        { q: 'Alat untuk memotong gambar sesuai pola adalah ....', o: [['Gunting', 'Gunting memotong kertas mengikuti garis pola.'], ['Lem', 'Lem untuk menempel.'], ['Penggaris', 'Penggaris untuk garis lurus dan mengukur.'], ['Crayon', 'Crayon untuk mewarnai.']] },
+        { q: 'Untuk mewarnai gambar hewan, kita memakai ....', o: [['spidol warna, crayon, atau pensil warna', 'Semua ada di daftar alat dan bahan.'], ['lem', 'Lem untuk menempel.'], ['gunting', 'Gunting untuk memotong.'], ['penggaris', 'Penggaris untuk membuat garis.']] },
+        { q: 'Penggaris dipakai untuk ....', o: [['membuat garis lurus dan mengukur', 'Supaya lipatan dan potongan rapi.'], ['mewarnai', 'Penggaris tidak berwarna.'], ['menempel', 'Menempel memakai lem.'], ['menggambar hewan', 'Hewan digambar dengan pensil.']] },
+        { q: 'Mengapa memakai kertas karton sebagai dasar Pop Up?', o: [['Karena tebal dan kuat, sehingga Pop Up bisa berdiri dan tidak mudah sobek', 'Kertas tipis mudah lemas dan robek.'], ['Karena paling tipis', 'Justru karton tebal.'], ['Karena bisa dimakan', 'Karton bukan makanan.'], ['Karena tidak perlu dilem', 'Gambar tetap perlu ditempel dengan lem.']] },
+        { q: 'Cara aman memakai gunting adalah ....', o: [['Memotong pelan-pelan dan mengarahkan ujung gunting menjauh dari badan', 'Supaya tidak melukai diri sendiri atau teman.'], ['Berlari sambil membawa gunting terbuka', 'Berbahaya, bisa melukai.'], ['Memotong sambil melihat ke arah lain', 'Mata harus melihat garis yang dipotong.'], ['Melempar gunting ke teman', 'Berikan gunting dengan pegangan menghadap teman.']] }
+      ]
+    },
+    {
+      title: 'Langkah Membuat Pop Up', sub: 'urutan kerja yang benar',
+      intro: `<ol><li>Menyiapkan alat dan bahan.</li><li>Menggambar hewan sesuai siklus hidupnya.</li><li>Mewarnai gambar.</li><li>Menempelkan gambar hewan pada karton.</li><li>Menuliskan nama hewan dan siklus hidupnya.</li></ol><div class="fig">${CYC.kupu()}</div>`,
+      qs: [
+        { q: 'Langkah PERTAMA membuat Pop Up adalah ....', o: [['Menyiapkan alat dan bahan', 'Semua alat siap dulu supaya kerja lancar dan rapi.'], ['Menempel gambar', 'Menempel dilakukan setelah gambar jadi.'], ['Menulis nama hewan', 'Ini langkah terakhir.'], ['Mewarnai', 'Mewarnai dilakukan setelah menggambar.']] },
+        { q: 'Urutan yang BENAR adalah ....', o: [['siapkan → gambar → warnai → tempel → tulis nama dan siklus', 'Sesuai urutan di modul.'], ['gambar → tempel → siapkan → warnai → tulis', 'Alat harus disiapkan lebih dulu.'], ['tulis → warnai → gambar → tempel → siapkan', 'Ini terbalik.'], ['siapkan → tempel → gambar → warnai → tulis', 'Gambar dibuat dan diwarnai dulu, baru ditempel.']] },
+        { q: 'Setelah menggambar hewan sesuai siklus hidupnya, langkah berikutnya adalah ....', o: [['mewarnai gambar', 'Langkah ke-3 di modul.'], ['menyiapkan alat', 'Itu langkah pertama.'], ['menulis nama hewan', 'Itu langkah terakhir.'], ['membuang gambar', 'Gambar dipakai untuk Pop Up.']] },
+        { q: 'Langkah TERAKHIR adalah ....', o: [['menuliskan nama hewan dan siklus hidupnya', 'Supaya yang melihat tahu nama tiap tahap.'], ['mewarnai', 'Mewarnai di langkah ke-3.'], ['menempel', 'Menempel di langkah ke-4.'], ['menyiapkan alat', 'Itu langkah pertama.']] },
+        { q: 'Gambar hewan pada Pop Up disusun sesuai ....', o: [['urutan siklus hidupnya', 'Misalnya kupu-kupu: telur → ulat → kepompong → kupu-kupu.'], ['warna kesukaan', 'Warna boleh bebas, tetapi susunannya harus sesuai siklus.'], ['ukuran gambar dari besar ke kecil', 'Urutan siklus lebih penting daripada ukuran.'], ['urutan abjad', 'Siklus tidak disusun menurut abjad.']] },
+        { q: 'Mengapa gambar sebaiknya diwarnai SEBELUM ditempel ke karton?', o: [['Lebih mudah dan rapi, karton tidak ikut tercoret', 'Saat masih lepas, gambar mudah diputar dan diwarnai.'], ['Karena lem membuat warna hilang', 'Alasannya kerapian, bukan lem.'], ['Karena karton tidak boleh berwarna', 'Karton boleh berwarna.'], ['Tidak ada alasannya', 'Urutan kerja yang baik membuat hasil lebih rapi.']] }
+      ]
+    },
+    {
+      title: 'Presentasi & Rubrik', sub: 'menjelaskan cara membuat',
+      intro: `<p><b>Rubrik Art</b> menilai 3 aspek:</p><ol><li><b>Penjelasan</b>: menjelaskan cara membuat dengan baik dan jelas.</li><li><b>Kesesuaian pola dan warna</b>: menempatkan pola dan warna dengan tepat.</li><li><b>Kerapian dan kemandirian</b>: rapi, benar, dan dikerjakan sendiri.</li></ol><p>Nilai akhir = (aspek 1 + aspek 2 + aspek 3) : 3.</p>`,
+      qs: [
+        { q: 'Tiga aspek yang dinilai di rubrik Art adalah ....', o: [['penjelasan; kesesuaian pola dan warna; kerapian dan kemandirian', 'Sesuai rubrik Art.'], ['harga bahan; ukuran; berat karya', 'Tidak dinilai.'], ['kecepatan; suara keras; jumlah gambar', 'Bukan aspek di rubrik Art.'], ['hanya warna yang paling terang', 'Warna termasuk, tetapi bukan satu-satunya.']] },
+        { q: 'Nilai aspek Andi: 90, 84, dan 87. Nilai akhirnya adalah ....', o: [['87', '90 + 84 + 87 = 261, lalu 261 : 3 = 87.'], ['261', '261 baru jumlahnya. Masih harus dibagi 3.'], ['90', 'Nilai akhir adalah rata-rata, bukan nilai tertinggi.'], ['84', 'Nilai akhir adalah rata-rata, bukan nilai terendah.']], t: 'Matematika dipakai juga di Art: jumlahkan, lalu bagi 3.' },
+        { q: 'Contoh “kesesuaian pola dan warna” yang baik adalah ....', o: [['Gambar digunting tepat di garis pola dan diwarnai sesuai hewannya', 'Pola tepat, warna sesuai.'], ['Gambar digunting asal-asalan melewati garis', 'Potongan tidak sesuai pola.'], ['Semua tahap diwarnai hitam saja', 'Warna sebaiknya sesuai gambar hewan.'], ['Gambar tidak diwarnai sama sekali', 'Warna termasuk yang dinilai.']] },
+        { q: 'Untuk nilai kemandirian yang tinggi, kamu sebaiknya ....', o: [['mengerjakan sendiri dengan rapi dan benar', 'Mandiri = dikerjakan sendiri tanpa banyak bantuan.'], ['meminta kakak membuatkan', 'Itu tidak mandiri.'], ['menyalin karya teman', 'Karya harus milikmu sendiri.'], ['membeli Pop Up jadi', 'Karya harus dibuat sendiri.']] },
+        { q: 'Saat menjelaskan cara membuat Pop Up, penjelasan yang paling baik adalah ....', o: [['Menyebut langkah urut dari menyiapkan alat sampai menulis nama, dengan suara jelas', 'Runtut dan jelas sesuai aspek penjelasan.'], ['“Pokoknya aku buat saja.”', 'Terlalu singkat, tidak menjelaskan langkah.'], ['Menyebut langkah secara acak', 'Langkah harus urut supaya mudah dipahami.'], ['Diam dan hanya menunjukkan karya', 'Kamu harus menjelaskan prosesnya.']] },
+        { q: 'Kalimat pembuka presentasi yang baik adalah ....', o: [['“Assalamualaikum. Saya akan menjelaskan cara membuat Pop Up siklus hidup kupu-kupu.”', 'Ada salam dan langsung menyebut topik.'], ['“Sudah, ya. Terima kasih.”', 'Ini kalimat penutup.'], ['“Aku tidak tahu.”', 'Tunjukkan percaya diri.'], ['“Lihat sendiri saja.”', 'Kamu harus menjelaskan karyamu.']] }
+      ]
+    }
+  ]
+});
+
+// ===== ICT =====
+const INS = ['Shapes', 'Pictures', 'WordArt', 'Text Box', 'Table'];
+SUBJ.push({
+  id: 'ict', name: 'ICT', icon: '💻', bg: '#dcefff', col: '#2b579a', lang: 'id-ID',
+  blurb: 'Poster siklus hidup kupu-kupu di Microsoft Word',
+  kisi: ['Membuat poster siklus hidup hewan di MS Word', 'Memakai Shapes (panah), WordArt (judul), Pictures (gambar)', 'Text Box untuk label dan nama, Page Color/Border untuk hiasan', 'Menyimpan file dengan nama yang benar'],
+  levels: [
+    {
+      title: 'Shapes', sub: 'membuat dan mengubah bentuk',
+      intro: `<p><b>Shapes</b> = gambar siap pakai: lingkaran, persegi, segitiga, garis, dan anak panah.</p><div class="fig">${F.ribbon('Insert', 'Shapes', INS)}</div><ol><li>Klik <b>Insert</b> → <b>Shapes</b> → pilih bentuk.</li><li>Klik kiri, tahan, lalu tarik.</li><li>Ubah di <b>Shape Format</b>: <b>Shape Fill</b> (warna isi), <b>Shape Outline</b> (warna garis tepi), <b>Shape Effects</b> (bayangan).</li><li>Menulis di dalam shape: klik kanan → <b>Add Text</b>.</li></ol>`,
+      qs: [
+        { q: 'Shapes adalah ....', o: [['gambar dengan ragam bentuk seperti lingkaran, persegi, segitiga, garis, dan panah', 'Sesuai pengertian di modul.'], ['tulisan dengan efek khusus', 'Itu WordArt.'], ['foto dari komputer', 'Itu Pictures.'], ['tempat menyimpan file', 'Menyimpan memakai Save.']] },
+        { q: 'Menu Shapes terdapat pada tab ....', f: () => F.ribbon('', '', ['File', 'Home', 'Insert', 'Design', 'Layout']), o: [['Insert', 'Insert = menyisipkan. Shapes, Pictures, WordArt, dan Text Box ada di sini.'], ['Home', 'Home berisi huruf, ukuran, dan perataan teks.'], ['Layout', 'Layout berisi Orientation (posisi kertas).'], ['Design', 'Design berisi Page Color dan Page Borders.']] },
+        { q: 'Setelah memilih bentuk shape, cara membuatnya di kertas adalah ....', o: [['klik kiri, tahan, lalu tarik', 'Seperti menggambar kotak dengan mouse.'], ['klik kanan dua kali', 'Klik kanan untuk memunculkan menu, bukan menggambar.'], ['menekan tombol Delete', 'Delete untuk menghapus.'], ['mengetik nama bentuknya', 'Shape digambar dengan mouse, bukan diketik.']] },
+        { q: 'Untuk mengubah warna ISI shape, kita memakai ....', o: [['Shape Fill', 'Fill = mengisi warna di dalam shape.'], ['Shape Outline', 'Outline mengubah warna garis tepi.'], ['Shape Effects', 'Effects menambah bayangan atau efek.'], ['Save As', 'Save As untuk menyimpan.']] },
+        { q: 'Untuk mengubah warna GARIS TEPI shape, kita memakai ....', o: [['Shape Outline', 'Outline = garis luar.'], ['Shape Fill', 'Fill mengubah warna isi.'], ['Shape Effects', 'Effects untuk bayangan.'], ['WordArt', 'WordArt untuk tulisan.']] },
+        { q: 'Cara menulis kata di dalam shape adalah ....', o: [['klik kanan pada shape → Add Text', 'Sesuai langkah di modul.'], ['klik Layout → Orientation', 'Itu untuk mengubah posisi kertas.'], ['klik Design → Page Color', 'Itu untuk warna halaman.'], ['tidak bisa menulis di shape', 'Bisa, dengan Add Text.']] },
+        { q: 'Di poster siklus kupu-kupu, untuk menghubungkan gambar tahap satu ke tahap berikutnya kita memakai ....', o: [['Shapes bentuk panah (Arrows)', 'Panah menunjukkan arah urutan siklus.'], ['WordArt', 'WordArt untuk judul.'], ['Page Border', 'Page Border untuk bingkai halaman.'], ['Save As', 'Save As untuk menyimpan.']] }
+      ]
+    },
+    {
+      title: 'WordArt, Picture & Text Box', sub: 'judul, gambar, dan label',
+      intro: `<ul><li><b>WordArt</b>: teks menarik dengan efek khusus. Insert → WordArt → pilih gaya → ketik.</li><li><b>Picture</b> dari komputer: Insert → Pictures → <b>This Device</b>.</li><li><b>Clip Art</b>: Insert → Pictures → <b>Online Pictures</b> (butuh internet, mencari lewat Bing).</li><li>Mengecilkan gambar: tarik lingkaran di pojok gambar.</li><li><b>Text Box</b>: Insert → Text Box, untuk label dan nama.</li></ul><div class="fig">${F.ribbon('Insert', 'WordArt', INS)}</div>`,
+      qs: [
+        { q: 'WordArt digunakan untuk ....', o: [['membuat teks menarik dengan efek khusus', 'Cocok untuk judul poster.'], ['menyisipkan foto', 'Itu Pictures.'], ['membuat panah', 'Panah dibuat dengan Shapes.'], ['mengubah posisi kertas', 'Itu Orientation di Layout.']] },
+        { q: 'Cara membuat WordArt adalah ....', o: [['Insert → WordArt → pilih gaya → ketik teks', 'Kotak “Your Text Here” diganti dengan teksmu.'], ['Layout → WordArt', 'WordArt ada di tab Insert.'], ['File → Save As', 'Itu untuk menyimpan.'], ['Design → Page Borders', 'Itu untuk bingkai.']] },
+        { q: 'Untuk memasukkan gambar yang sudah ada di folder komputer, kita klik ....', o: [['Insert → Pictures → This Device', '“This Device” = perangkat ini (komputermu).'], ['Insert → Pictures → Online Pictures', 'Online Pictures mencari gambar di internet.'], ['Insert → Shapes', 'Shapes untuk bentuk, bukan foto.'], ['Home → Bold', 'Bold untuk menebalkan huruf.']] },
+        { q: 'Online Pictures (Clip Art) hanya bisa dipakai jika komputer ....', o: [['terhubung ke internet', 'Gambar dicari lewat Bing di internet.'], ['sedang dimatikan', 'Komputer harus menyala.'], ['tidak punya mouse', 'Mouse tetap dibutuhkan.'], ['memakai kertas Landscape', 'Posisi kertas tidak berpengaruh.']] },
+        { q: 'Cara mengecilkan gambar tanpa membuatnya gepeng adalah menarik ....', o: [['lingkaran di pojok gambar', 'Pojok mengubah lebar dan tinggi bersamaan.'], ['tengah gambar', 'Menarik tengah gambar akan memindahkan gambar.'], ['tombol Delete', 'Delete menghapus gambar.'], ['tab Layout', 'Layout untuk kertas, bukan ukuran gambar.']] },
+        { q: 'Untuk menulis label “1. Telur” di bawah gambar, kita memakai ....', o: [['Text Box', 'Text Box bisa dipindah dan diletakkan tepat di bawah gambar.'], ['Page Color', 'Page Color untuk warna halaman.'], ['Orientation', 'Orientation untuk posisi kertas.'], ['Shape Effects', 'Shape Effects untuk bayangan.']] },
+        { q: 'Mengapa judul poster lebih baik memakai WordArt daripada tulisan biasa?', o: [['Agar judul besar, mencolok, dan menarik dibaca dari jauh', 'Poster dibaca dari jarak jauh, jadi judul harus menonjol.'], ['Agar file lebih kecil', 'WordArt bukan untuk memperkecil file.'], ['Karena tulisan biasa tidak bisa diketik', 'Tulisan biasa bisa diketik, tetapi kurang mencolok.'], ['Agar gambar hilang', 'WordArt tidak menghapus gambar.']] }
+      ]
+    },
+    {
+      title: 'Poster Siklus Kupu-kupu', sub: 'langkah ujian praktik dan memecahkan masalah',
+      intro: `<ol><li>Buka Microsoft Word → <b>Blank Document</b>.</li><li><b>Layout → Orientation → Landscape</b>.</li><li>Judul <b>SIKLUS HIDUP KUPU-KUPU</b> dengan WordArt, di atas tengah.</li><li>Insert → Pictures: 4 gambar (telur, ulat, kepompong, kupu-kupu). <b>Wrap Text → In Front of Text</b> agar mudah digeser.</li><li>Insert → Shapes → panah antar gambar.</li><li>Text Box: label 1. Telur, 2. Ulat, 3. Kepompong, 4. Kupu-Kupu. Nama dan kelas di pojok kanan bawah.</li><li><b>Design → Page Color / Page Borders</b>.</li><li>Simpan: <b>Nama_Kelas_PosterKupu</b>.</li></ol>`,
+      qs: [
+        { q: 'Untuk mengubah kertas menjadi mendatar, kita klik ....', f: () => F.ribbon('Layout', 'Orientation', ['Margins', 'Orientation', 'Size', 'Columns']), o: [['Layout → Orientation → Landscape', 'Landscape = mendatar.'], ['Layout → Orientation → Portrait', 'Portrait = tegak.'], ['Insert → Shapes', 'Shapes untuk bentuk.'], ['Design → Page Color', 'Page Color untuk warna halaman.']] },
+        { q: 'Page Color dan Page Borders ada di tab ....', o: [['Design', 'Di modul: menu Design → Page Color atau Page Borders.'], ['Insert', 'Insert untuk menyisipkan gambar, shape, WordArt.'], ['Layout', 'Layout untuk Orientation.'], ['File', 'File untuk menyimpan dan membuka.']] },
+        { q: 'Gambar ulat susah digeser dan membuat tulisan berantakan. Solusinya ....', o: [['Klik gambar → Wrap Text → In Front of Text', 'Gambar jadi bebas digeser ke mana saja.'], ['Hapus semua gambar', 'Gambar dibutuhkan di poster.'], ['Ganti kertas menjadi Portrait', 'Orientasi kertas tidak menyelesaikan masalah ini.'], ['Matikan komputer', 'Tidak perlu. Pakai Wrap Text.']] },
+        { q: 'Urutan label yang BENAR di poster adalah ....', f: () => CYC.kupu(), o: [['1. Telur, 2. Ulat, 3. Kepompong, 4. Kupu-Kupu', 'Sesuai siklus metamorfosis sempurna.'], ['1. Telur, 2. Kepompong, 3. Ulat, 4. Kupu-Kupu', 'Ulat dan kepompong tertukar.'], ['1. Kupu-Kupu, 2. Ulat, 3. Telur, 4. Kepompong', 'Urutannya acak.'], ['1. Ulat, 2. Telur, 3. Kupu-Kupu, 4. Kepompong', 'Siklus dimulai dari telur.']] },
+        { q: 'Arah panah di poster harus ....', o: [['menunjuk dari tahap sebelumnya ke tahap berikutnya', 'Rubrik: panah yang tepat arahnya.'], ['menunjuk ke mana saja asal berwarna', 'Arah panah menunjukkan urutan siklus.'], ['menunjuk ke judul', 'Panah menghubungkan gambar tahapan.'], ['tidak perlu ada', 'Panah wajib untuk menunjukkan urutan.']] },
+        { q: 'Nama lengkap dan kelasmu ditulis di ....', o: [['pojok kanan bawah dengan Text Box', 'Sesuai langkah ke-6 di rubrik ICT.'], ['tengah atas dengan WordArt', 'Bagian atas tengah untuk judul.'], ['di dalam gambar kepompong', 'Nama tidak ditulis di gambar.'], ['tidak perlu ditulis', 'Identitas diri termasuk yang dinilai.']] },
+        { q: 'Nama file yang sesuai format adalah ....', o: [['Nama_Kelas_PosterKupu', 'Format dari rubrik: Nama_Kelas_PosterKupu.'], ['Document1', 'Ini nama otomatis. Harus diganti.'], ['poster', 'Kurang lengkap: tidak ada nama dan kelas.'], ['kupukupu123', 'Tidak sesuai format.']] },
+        { q: 'Langkah yang benar untuk menyimpan dengan nama baru adalah ....', o: [['File → Save As → pilih folder → ketik nama file → Save', 'Sesuai langkah menyimpan di modul.'], ['Insert → Save', 'Tidak ada Save di tab Insert.'], ['Layout → Landscape → Save', 'Landscape untuk posisi kertas.'], ['Tutup Word tanpa menyimpan', 'Karyamu akan hilang.']] },
+        { q: 'Urutan langkah membuat poster yang BENAR adalah ....', o: [['Blank Document → Landscape → judul WordArt → Pictures → panah → Text Box → Page Color/Border → Save', 'Sesuai 8 langkah di rubrik ICT.'], ['Save → Blank Document → Pictures → Landscape', 'Menyimpan dilakukan terakhir.'], ['Pictures → panah → Blank Document → Landscape', 'Dokumen harus dibuka dulu.'], ['Page Border → Save → WordArt → Blank Document', 'Urutannya acak.']] },
+        { q: 'Poster sudah lengkap, tetapi warna halaman membuat tulisan susah dibaca. Menurut rubrik, sebaiknya ....', o: [['Ganti Page Color dengan warna yang serasi dan kontras dengan tulisan', 'Rubrik SB: warna serasi sehingga poster menarik.'], ['Biarkan saja', 'Warna yang kurang kontras menurunkan nilai kreativitas.'], ['Hapus semua tulisan', 'Tulisan dibutuhkan.'], ['Tambah lebih banyak warna gelap', 'Tulisan akan semakin sulit dibaca.']] }
+      ]
+    }
+  ]
+});
+
+// ===== PAI =====
+SUBJ.push({
+  id: 'pai', name: 'PAI', icon: '🕌', bg: '#e0f4f1', col: '#16867a', lang: 'id-ID',
+  blurb: 'Fikih salat untuk praktik salat',
+  kisi: ['Praktik salat sesuai ajaran Nabi Muhammad saw.', 'Niat salat fardu', 'Mempraktikkan gerakan salat dengan tertib', 'Membaca bacaan salat dengan lancar'],
+  levels: [
+    {
+      title: 'Mengenal Salat Fardu', sub: 'jumlah salat dan rakaat',
+      intro: `<p>Salat = gerakan dan bacaan yang dimulai dengan <b>takbiratul ihram</b> dan diakhiri dengan <b>salam</b>. Salat fardu wajib 5 kali sehari semalam.</p><table style="width:100%;font-size:15px;border-collapse:collapse;text-align:center"><tr><th>Subuh</th><th>Zuhur</th><th>Asar</th><th>Magrib</th><th>Isya</th></tr><tr><td>2 rakaat</td><td>4 rakaat</td><td>4 rakaat</td><td>3 rakaat</td><td>4 rakaat</td></tr></table>`,
+      qs: [
+        { q: 'Salat fardu dalam sehari semalam ada .... waktu.', o: [['5', 'Subuh, zuhur, asar, magrib, dan isya.'], ['3', 'Kurang. Ada 5 waktu.'], ['4', 'Kurang satu. Ada 5 waktu.'], ['7', 'Terlalu banyak.']] },
+        { q: 'Salat subuh berjumlah .... rakaat.', o: [['2', 'Subuh adalah salat fardu dengan rakaat paling sedikit.'], ['3', '3 rakaat adalah magrib.'], ['4', '4 rakaat adalah zuhur, asar, dan isya.'], ['1', 'Tidak ada salat fardu 1 rakaat.']] },
+        { q: 'Salat magrib berjumlah .... rakaat.', o: [['3', 'Magrib satu-satunya salat fardu dengan 3 rakaat.'], ['2', '2 rakaat adalah subuh.'], ['4', '4 rakaat adalah zuhur, asar, isya.'], ['5', 'Tidak ada salat fardu 5 rakaat.']] },
+        { q: 'Salat fardu yang berjumlah 4 rakaat adalah ....', o: [['zuhur, asar, dan isya', 'Ketiganya 4 rakaat.'], ['subuh dan magrib', 'Subuh 2, magrib 3.'], ['subuh, zuhur, dan asar', 'Subuh hanya 2 rakaat.'], ['magrib dan isya', 'Magrib 3 rakaat.']] },
+        { q: 'Salat dimulai dengan .... dan diakhiri dengan ....', o: [['takbiratul ihram; salam', 'Sesuai pengertian salat di modul.'], ['salam; takbiratul ihram', 'Terbalik.'], ['rukuk; sujud', 'Rukuk dan sujud ada di tengah salat.'], ['doa iftitah; Al-Fatihah', 'Keduanya dibaca di awal, tetapi bukan pembuka dan penutup salat.']] },
+        { q: 'Jumlah rakaat salat fardu dalam sehari semalam seluruhnya adalah ....', o: [['17 rakaat', '2 + 4 + 4 + 3 + 4 = 17.'], ['5 rakaat', '5 adalah jumlah waktunya, bukan jumlah rakaatnya.'], ['15 rakaat', 'Coba jumlahkan lagi: 2 + 4 + 4 + 3 + 4.'], ['20 rakaat', 'Terlalu banyak.']], t: 'Gabungan PAI dan Matematika: jumlahkan rakaat setiap salat.' }
+      ]
+    },
+    {
+      title: 'Syarat, Rukun & Urutan Gerakan', sub: 'ketentuan salat',
+      intro: `<ul><li><b>Syarat wajib</b>: Islam, berakal sehat, balig.</li><li><b>Syarat sah</b>: suci dari hadas dan najis, menutup aurat, masuk waktu salat, menghadap kiblat.</li><li><b>Rukun salat ada 13</b>: berdiri bagi yang mampu, niat, takbiratul ihram, membaca Al-Fatihah, rukuk, iktidal, sujud, duduk di antara dua sujud (semua dengan tumakninah), duduk tasyahud akhir, bacaan tasyahud akhir, salawat nabi, salam, tertib.</li></ul>`,
+      qs: [
+        { q: 'Yang termasuk SYARAT SAH salat adalah ....', o: [['menghadap kiblat', 'Syarat sah: suci, menutup aurat, masuk waktu, menghadap kiblat.'], ['balig', 'Balig adalah syarat WAJIB, bukan syarat sah.'], ['membaca doa iftitah', 'Doa iftitah adalah sunah salat.'], ['salam', 'Salam adalah rukun salat.']] },
+        { q: 'Syarat WAJIB salat adalah ....', o: [['Islam, berakal sehat, dan balig', 'Orang yang memenuhi ini wajib salat.'], ['suci, menutup aurat, menghadap kiblat', 'Ini syarat sah.'], ['rukuk, sujud, salam', 'Ini rukun salat.'], ['memakai baju baru', 'Bukan syarat. Yang penting menutup aurat dan suci.']] },
+        { q: 'Rukun salat ada ....', o: [['13', 'Sesuai modul, rukun salat ada 13.'], ['5', '5 adalah jumlah salat fardu.'], ['17', '17 adalah jumlah rakaat sehari.'], ['10', 'Kurang. Rukun salat ada 13.']] },
+        { q: 'Yang termasuk RUKUN salat adalah ....', o: [['membaca Surah Al-Fatihah', 'Al-Fatihah wajib dibaca di setiap rakaat.'], ['membaca doa iftitah', 'Doa iftitah termasuk sunah salat.'], ['membaca doa qunut saat subuh', 'Qunut termasuk sunah salat.'], ['mengucapkan salam kedua', 'Salam kedua termasuk sunah salat.']] },
+        { q: 'Gerakan setelah rukuk adalah ....', o: [['iktidal', 'Bangun dari rukuk lalu berdiri tegak = iktidal.'], ['takbiratul ihram', 'Takbiratul ihram di awal salat.'], ['salam', 'Salam di akhir salat.'], ['duduk tasyahud akhir', 'Tasyahud akhir di rakaat terakhir.']] },
+        { q: 'Urutan gerakan salat yang benar adalah ....', o: [['berdiri dan niat → takbiratul ihram → Al-Fatihah → rukuk → iktidal → sujud → duduk di antara dua sujud → sujud', 'Urut sesuai rukun salat.'], ['takbiratul ihram → rukuk → berdiri → sujud → iktidal', 'Iktidal dilakukan setelah rukuk, bukan setelah sujud.'], ['sujud → rukuk → iktidal → takbiratul ihram', 'Salat dimulai dengan takbiratul ihram.'], ['niat → sujud → Al-Fatihah → rukuk', 'Al-Fatihah dibaca saat berdiri, sebelum rukuk.']] },
+        { q: 'Rukun terakhir yang disebut “tertib” artinya ....', o: [['berurutan', 'Semua rukun dikerjakan sesuai urutannya.'], ['cepat-cepat', 'Tertib bukan berarti cepat.'], ['boleh acak', 'Justru tidak boleh acak.'], ['bersuara keras', 'Tertib tidak berhubungan dengan suara.']] }
+      ]
+    },
+    {
+      title: 'Sunah, Pembatal & Hikmah', sub: 'menimbang kasus',
+      intro: `<ul><li><b>Sunah salat</b> (dianjurkan): mengangkat tangan saat takbir, bersedekap, doa iftitah, membaca surah setelah Al-Fatihah, pandangan ke tempat sujud, tasbih saat rukuk dan sujud, tasyahud awal, qunut subuh, salam kedua.</li><li><b>Membatalkan salat</b>: hadas, aurat terbuka, makan/minum, berbicara, banyak bergerak dengan sengaja, menambah gerakan, meninggalkan rukun, mendahului imam 2 rukun.</li><li><b>Hikmah</b>: selalu ingat Allah, rendah hati, disiplin waktu, hidup tertib, hati tenang, bersih lahir batin, terjaga dari perbuatan keji.</li></ul>`,
+      qs: [
+        { q: 'Yang membatalkan salat adalah ....', o: [['makan atau minum', 'Makan dan minum termasuk pembatal salat.'], ['bersedekap', 'Bersedekap adalah sunah salat.'], ['memandang tempat sujud', 'Ini sunah salat.'], ['membaca tasbih saat rukuk', 'Ini sunah salat.']] },
+        { q: 'Saat salat, Rafi menjawab panggilan temannya dengan berbicara. Salat Rafi ....', o: [['batal', 'Berbicara selain bacaan salat membatalkan salat.'], ['tetap sah', 'Berbicara termasuk pembatal salat.'], ['menjadi sunah', 'Salat fardu tidak berubah menjadi sunah.'], ['bertambah pahalanya', 'Berbicara membuat salat batal.']] },
+        { q: 'Mana yang termasuk SUNAH salat, bukan rukun?', o: [['bersedekap ketika berdiri', 'Bersedekap dianjurkan, tetapi tidak termasuk 13 rukun.'], ['takbiratul ihram', 'Ini rukun.'], ['rukuk', 'Ini rukun.'], ['salam pertama', 'Mengucapkan salam adalah rukun.']] },
+        { q: 'Jika seseorang sengaja tidak rukuk dalam salatnya, maka ....', o: [['salatnya batal karena meninggalkan rukun', 'Rukuk adalah rukun. Meninggalkan rukun membatalkan salat.'], ['salatnya tetap sah', 'Rukun wajib dikerjakan.'], ['cukup diganti doa', 'Rukun tidak bisa diganti doa.'], ['salatnya menjadi lebih cepat dan baik', 'Salat harus lengkap rukunnya.']] },
+        { q: 'Salah satu hikmah salat lima waktu adalah ....', o: [['disiplin memanfaatkan waktu', 'Salat dilakukan tepat waktu setiap hari, melatih disiplin.'], ['menjadi sombong', 'Salat justru membuat rendah hati.'], ['boleh bermalas-malasan', 'Salat melatih hidup tertib dan teratur.'], ['tidak perlu menjaga kebersihan', 'Salat menjaga kebersihan lahir dan batin.']] },
+        { q: 'Saat praktik salat, yang dinilai adalah ....', o: [['melafalkan niat, gerakan yang tertib, dan bacaan yang lancar', 'Sesuai rubrik penilaian praktik salat.'], ['kecepatan selesai salat', 'Yang dinilai ketertiban, bukan kecepatan.'], ['warna sajadah', 'Sajadah tidak dinilai.'], ['suara paling keras di kelas', 'Bacaan dikeraskan supaya terdengar, tetapi yang dinilai kelancaran dan ketepatannya.']] }
+      ]
+    }
+  ]
+});
+
+route();
+</script>
+<noscript><p style="padding:20px">Halaman ini membutuhkan JavaScript.</p></noscript>
+</body>
+</html>
